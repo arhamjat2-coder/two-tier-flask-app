@@ -21,7 +21,7 @@ services:
 
   flask-app:
     build: .
-    image: arhamjatt2/twotier
+    image: arhamjatt2/twotierkp
     container_name: pyapp
     ports:
       - "5000:5000"
