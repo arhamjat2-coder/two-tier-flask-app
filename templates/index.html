@@ -8,42 +8,94 @@
     <title>1ST PROJECT BY ARHAM IRFAN {DEVOPS}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* =========================================================
+           1. THEME VARIABLES (4 COMPLETE ENTERPRISE THEMES)
+           ========================================================= */
         :root, [data-theme="dark"] {
-            --bg: #080a0f;
-            --bg-glow: rgba(255, 138, 31, 0.12);
-            --surface: #11151e;
-            --surface-2: #181e2b;
-            --surface-3: #202737;
-            --border: #262e40;
-            --text: #eef0f5;
-            --muted: #8b94a8;
+            --bg: #07090e;
+            --bg-glow: rgba(255, 138, 31, 0.14);
+            --bg-glow-2: rgba(56, 189, 248, 0.08);
+            --surface: #10141d;
+            --surface-2: #171d2a;
+            --surface-3: #1f2738;
+            --border: #263044;
+            --text: #f1f5f9;
+            --muted: #8b95aa;
             --accent: #ff8a1f;
             --accent-2: #ff551f;
             --accent-ink: #1a0d02;
             --ok: #3ddc97;
             --info: #38bdf8;
-            --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            --warn: #facc15;
+            --danger: #f87171;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
         }
 
         [data-theme="light"] {
-            --bg: #f3f5fa;
-            --bg-glow: rgba(255, 138, 31, 0.15);
+            --bg: #f1f5f9;
+            --bg-glow: rgba(249, 115, 22, 0.14);
+            --bg-glow-2: rgba(2, 132, 199, 0.08);
             --surface: #ffffff;
-            --surface-2: #f7f9fc;
-            --surface-3: #edf1f7;
-            --border: #dde3ee;
-            --text: #121620;
-            --muted: #5c667a;
+            --surface-2: #f8fafc;
+            --surface-3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
             --accent: #f97316;
             --accent-2: #ea580c;
             --accent-ink: #ffffff;
-            --ok: #10b981;
+            --ok: #059669;
             --info: #0284c7;
-            --shadow: 0 20px 50px rgba(18, 22, 32, 0.08);
+            --warn: #d97706;
+            --danger: #dc2626;
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
         }
 
+        [data-theme="navy"] {
+            --bg: #040b16;
+            --bg-glow: rgba(56, 189, 248, 0.16);
+            --bg-glow-2: rgba(99, 102, 241, 0.12);
+            --surface: #0a1628;
+            --surface-2: #11223d;
+            --surface-3: #182f52;
+            --border: #1e3a63;
+            --text: #e2e8f0;
+            --muted: #7dd3fc;
+            --accent: #38bdf8;
+            --accent-2: #6366f1;
+            --accent-ink: #040b16;
+            --ok: #34d399;
+            --info: #818cf8;
+            --warn: #fbbf24;
+            --danger: #fb7185;
+            --shadow: 0 24px 60px rgba(2, 6, 23, 0.7);
+        }
+
+        [data-theme="matrix"] {
+            --bg: #020804;
+            --bg-glow: rgba(34, 197, 94, 0.16);
+            --bg-glow-2: rgba(16, 185, 129, 0.09);
+            --surface: #07120a;
+            --surface-2: #0d1f12;
+            --surface-3: #142e1b;
+            --border: #1b4325;
+            --text: #dcfce7;
+            --muted: #4ade80;
+            --accent: #22c55e;
+            --accent-2: #10b981;
+            --accent-ink: #020804;
+            --ok: #4ade80;
+            --info: #2dd4bf;
+            --warn: #fde047;
+            --danger: #f87171;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        /* =========================================================
+           2. RESET & BASE LAYOUT
+           ========================================================= */
         * {
             margin: 0;
             padding: 0;
@@ -53,54 +105,62 @@
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background:
-                radial-gradient(1100px 600px at 20% -10%, var(--bg-glow), transparent 70%),
-                radial-gradient(900px 500px at 90% 110%, rgba(56, 189, 248, 0.07), transparent 70%),
+                radial-gradient(1200px 600px at 15% -10%, var(--bg-glow), transparent 70%),
+                radial-gradient(1000px 550px at 85% 110%, var(--bg-glow-2), transparent 70%),
                 var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            line-height: 1.5;
-            transition: background 0.25s, color 0.25s;
+            line-height: 1.55;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
-        /* Top Navigation Bar */
+        /* =========================================================
+           3. TOP HEADER & NAVIGATION TABS
+           ========================================================= */
         .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+        }
+
+        .topbar-main {
+            max-width: 1640px;
+            margin: 0 auto;
+            padding: 14px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 16px;
-            padding: 16px 32px;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 20;
         }
 
         .brand-group {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .eyebrow {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.74rem;
+            font-weight: 700;
             color: var(--accent);
-            background: rgba(255, 138, 31, 0.12);
-            border: 1px solid rgba(255, 138, 31, 0.3);
+            background: color-mix(in srgb, var(--accent) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
             padding: 4px 10px;
             border-radius: 6px;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
         }
 
         .brand-title {
             font-size: 1.15rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.01em;
         }
 
@@ -113,7 +173,7 @@
 
         .handle-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--muted);
             background: var(--surface-2);
             padding: 4px 10px;
@@ -124,7 +184,8 @@
         .top-controls {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .status-pill {
@@ -132,7 +193,7 @@
             align-items: center;
             gap: 8px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 6px 12px;
             border-radius: 999px;
             background: var(--surface-2);
@@ -144,43 +205,103 @@
             height: 8px;
             border-radius: 50%;
             background: var(--ok);
-            box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.6);
+            box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent);
             animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
-            70% { box-shadow: 0 0 0 8px rgba(61, 220, 151, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0); }
+            70% { box-shadow: 0 0 0 8px transparent; }
+            100% { box-shadow: 0 0 0 0 transparent; }
         }
 
-        .icon-btn {
+        .theme-select {
             background: var(--surface-2);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 7px 12px;
+            padding: 6px 12px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
-            transition: all 0.15s;
+            outline: none;
         }
 
-        .icon-btn:hover {
+        .theme-select:hover, .theme-select:focus {
             border-color: var(--accent);
+        }
+
+        /* Navigation Bar */
+        .nav-strip {
+            max-width: 1640px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            border-top: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 12px 18px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab:hover {
+            color: var(--text);
             background: var(--surface-3);
         }
 
-        /* Full-Screen Dashboard Workspace */
-        .workspace {
+        .nav-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: var(--surface);
+        }
+
+        .tab-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--surface-3);
+            color: var(--text);
+        }
+
+        /* =========================================================
+           4. WORKSPACE & SECTION CONTAINERS
+           ========================================================= */
+        .main-wrapper {
             flex: 1;
             width: 100%;
-            max-width: 1540px;
+            max-width: 1640px;
             margin: 0 auto;
             padding: 24px 32px;
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 24px;
-            align-items: stretch;
+        }
+
+        .tab-view {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .tab-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
         }
 
         .panel {
@@ -194,7 +315,7 @@
         }
 
         .panel-header {
-            padding: 20px 24px;
+            padding: 18px 24px;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -205,7 +326,7 @@
 
         .panel-title {
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--muted);
@@ -218,44 +339,83 @@
             background: var(--accent);
             color: var(--accent-ink);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             padding: 2px 9px;
             border-radius: 999px;
         }
 
-        /* Search & Filter Toolbar */
+        .btn {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            background: var(--surface-3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--accent-ink);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+        }
+
+        /* =========================================================
+           5. TAB 1: LIVE TWO-TIER APP (FLASK + MYSQL)
+           ========================================================= */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
         .toolbar {
             display: flex;
             gap: 10px;
-            padding: 14px 24px;
+            padding: 12px 24px;
             background: var(--surface-2);
             border-bottom: 1px solid var(--border);
         }
 
-        .search-box {
-            flex: 1;
+        .input-field {
+            width: 100%;
             background: var(--surface);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
             font-family: inherit;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
 
-        .search-box:focus {
+        .input-field:focus {
             outline: none;
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
         }
 
-        /* Messages Feed */
         .messages-container {
             flex: 1;
             padding: 20px 24px;
             overflow-y: auto;
-            max-height: calc(100vh - 335px);
-            min-height: 340px;
+            max-height: 460px;
+            min-height: 360px;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -265,7 +425,7 @@
         .msg-card {
             background: var(--surface-2);
             border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
+            border-left: 4px solid var(--accent);
             border-radius: 10px;
             padding: 12px 16px;
             display: flex;
@@ -273,7 +433,6 @@
             align-items: flex-start;
             gap: 12px;
             animation: pop 0.25s ease-out;
-            transition: border-color 0.15s, transform 0.15s;
         }
 
         .msg-card:hover {
@@ -281,15 +440,9 @@
             transform: translateX(2px);
         }
 
-        .msg-content {
-            flex: 1;
-            min-width: 0;
-        }
-
         .msg-text {
             font-size: 0.95rem;
             overflow-wrap: anywhere;
-            color: var(--text);
         }
 
         .msg-meta {
@@ -299,23 +452,6 @@
             color: var(--muted);
             display: flex;
             gap: 12px;
-        }
-
-        .copy-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            padding: 4px 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .copy-btn:hover {
-            color: var(--text);
-            border-color: var(--accent);
         }
 
         .empty {
@@ -336,14 +472,13 @@
             to { opacity: 1; transform: none; }
         }
 
-        /* Message Input Form */
         .composer {
-            padding: 18px 24px;
+            padding: 16px 24px;
             background: var(--surface-2);
             border-top: 1px solid var(--border);
         }
 
-        form {
+        .composer form {
             display: flex;
             gap: 12px;
         }
@@ -355,22 +490,8 @@
             align-items: center;
         }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 13px 68px 13px 16px;
-            font: inherit;
-            font-size: 0.95rem;
-            color: var(--text);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-
-        input[type="text"]:focus-visible {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.2);
+        .input-wrap input {
+            padding-right: 70px;
         }
 
         .char-counter {
@@ -379,33 +500,8 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             color: var(--muted);
-            pointer-events: none;
         }
 
-        input[type="submit"] {
-            padding: 13px 26px;
-            font: inherit;
-            font-weight: 600;
-            color: var(--accent-ink);
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        input[type="submit"]:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 22px rgba(255, 106, 31, 0.35);
-        }
-
-        input[type="submit"]:disabled {
-            opacity: 0.6;
-            cursor: progress;
-            transform: none;
-        }
-
-        /* Right Column: Multi-Level DevOps Architecture & Telemetry */
         .right-stack {
             display: flex;
             flex-direction: column;
@@ -413,29 +509,17 @@
         }
 
         .arch-body {
-            padding: 22px 24px;
+            padding: 20px 24px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        /* Interactive Tier Pipeline */
-        .pipeline {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            gap: 14px;
         }
 
         .tier-node {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 16px;
+            padding: 13px 16px;
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -444,8 +528,8 @@
 
         .tier-node.active {
             border-color: var(--accent);
-            background: rgba(255, 138, 31, 0.1);
-            box-shadow: 0 0 20px rgba(255, 138, 31, 0.15);
+            background: color-mix(in srgb, var(--accent) 14%, transparent);
+            box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent);
         }
 
         .tier-left {
@@ -468,15 +552,8 @@
             border-radius: 8px;
         }
 
-        .tier-name {
-            font-weight: 600;
-            font-size: 0.92rem;
-        }
-
-        .tier-desc {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
+        .tier-name { font-weight: 700; font-size: 0.9rem; }
+        .tier-desc { font-size: 0.78rem; color: var(--muted); }
 
         .tier-tag {
             font-family: 'JetBrains Mono', monospace;
@@ -491,27 +568,26 @@
         .connector {
             align-self: center;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--muted);
         }
 
-        /* Metrics Grid */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            padding: 20px 24px;
+            padding: 18px 24px 12px;
         }
 
         .metric-box {
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 12px 16px;
         }
 
         .metric-label {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--muted);
@@ -521,44 +597,427 @@
         .metric-val {
             font-family: 'JetBrains Mono', monospace;
             font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text);
+            font-weight: 700;
         }
 
-        /* Terminal Event Log */
         .terminal-log {
-            margin: 0 24px 22px;
-            background: #07090d;
+            margin: 0 24px 20px;
+            background: #05070b;
             color: #a5f3fc;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px 14px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            height: 115px;
+            font-size: 0.75rem;
+            height: 120px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 5px;
         }
 
-        .log-line span.time {
-            color: #64748b;
-            margin-right: 8px;
+        .log-line span.time { color: #64748b; margin-right: 8px; }
+
+        /* =========================================================
+           6. TAB 2: DEVOPS ROADMAP & SKILL MATRIX
+           ========================================================= */
+        .section-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
-        /* Footer */
+        .hero-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            font-size: 0.92rem;
+            max-width: 780px;
+        }
+
+        .progress-widget {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 20px;
+            min-width: 260px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: var(--surface-3);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--ok));
+            transition: width 0.3s ease;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 20px;
+        }
+
+        .roadmap-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phase-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--accent) 15%, transparent);
+            color: var(--accent);
+        }
+
+        .roadmap-card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+
+        .roadmap-card p {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.86rem;
+            background: var(--surface-2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .checklist input[type="checkbox"] {
+            accent-color: var(--accent);
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checklist li.completed span {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           7. TAB 3: DOCKER MASTERY & BEST PRACTICES
+           ========================================================= */
+        .docker-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        .cmd-list {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cmd-item {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .cmd-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .cmd-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .code-block {
+            background: #06080d;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .cmd-note {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .practice-box {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .practice-card {
+            background: var(--surface-2);
+            border-left: 4px solid var(--info);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .practice-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .practice-card p {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           8. TAB 4: COURSES & VIDEO ACADEMY HUB
+           ========================================================= */
+        .course-form-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-grid-4 {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr auto;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .video-thumb {
+            height: 165px;
+            background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+        }
+
+        .play-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--accent-ink);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+        }
+
+        .course-body {
+            padding: 18px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .course-cat {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--info);
+            text-transform: uppercase;
+        }
+
+        .course-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 4px 0 6px;
+        }
+
+        .course-desc {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           9. TAB 5: MEDIA, SCREENSHOTS & FILE UPLOAD GALLERY
+           ========================================================= */
+        .upload-zone {
+            background: var(--surface);
+            border: 2px dashed var(--accent);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: background 0.2s;
+        }
+
+        .upload-zone:hover {
+            background: var(--surface-2);
+        }
+
+        .upload-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .media-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .media-info {
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .media-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .media-size {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           10. FOOTER & RESPONSIVE RULES
+           ========================================================= */
         footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            padding: 14px 32px;
+            padding: 16px 32px;
             background: var(--surface);
             border-top: 1px solid var(--border);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--muted);
+            margin-top: auto;
         }
 
         .served-by {
@@ -568,184 +1027,722 @@
             gap: 8px;
         }
 
-        /* Responsive Breakpoints */
-        @media (max-width: 1024px) {
-            .workspace {
+        @media (max-width: 1100px) {
+            .dashboard-grid, .docker-layout {
                 grid-template-columns: 1fr;
-                padding: 18px;
             }
-            .messages-container {
-                max-height: 400px;
+            .form-grid-4 {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 600px) {
-            .topbar, footer { padding: 14px 18px; }
-            form { flex-direction: column; }
-            .metrics-grid { grid-template-columns: 1fr; }
+        @media (max-width: 640px) {
+            .topbar-main, .nav-strip, .main-wrapper, footer {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            .composer form {
+                flex-direction: column;
+            }
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!-- Top Header Bar -->
+    <!-- =========================================================
+         TOP HEADER & MULTI-MODULE NAVIGATION
+         ========================================================= -->
     <header class="topbar">
-        <div class="brand-group">
-            <span class="eyebrow">MY 1ST APP</span>
-            <h1 class="brand-title">DevOps - <span>THIS IS ARHAM IRFAN PAGE : 1ST APP BY ARHAM PRESENTED BY</span></h1>
-            <span class="handle-badge">by @arhamjat2</span>
+        <div class="topbar-main">
+            <div class="brand-group">
+                <span class="eyebrow">MY 1ST APP</span>
+                <h1 class="brand-title">DevOps - <span>THIS IS ARHAM IRFAN PAGE : 1ST APP BY ARHAM PRESENT</span></h1>
+                <span class="handle-badge">by @arhamjat2</span>
+            </div>
+
+            <div class="top-controls">
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    <span>Host: <strong>{{ hostname }}</strong></span>
+                </div>
+
+                <select id="themeSelector" class="theme-select" aria-label="Select Theme">
+                    <option value="dark">Theme: Cyber Dark</option>
+                    <option value="light">Theme: Cloud Light</option>
+                    <option value="navy">Theme: AWS Navy</option>
+                    <option value="matrix">Theme: Matrix Green</option>
+                </select>
+            </div>
         </div>
 
-        <div class="top-controls">
-            <div class="status-pill">
-                <span class="dot"></span>
-                <span>Host: <strong>{{ hostname }}</strong></span>
-            </div>
-            <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme">Toggle Theme</button>
-        </div>
+        <nav class="nav-strip" role="tablist">
+            <button class="nav-tab active" data-target="tab-app">
+                <span>Live Two-Tier App</span>
+                <span class="tab-badge" id="navMsgCount">{{ messages|length }}</span>
+            </button>
+            <button class="nav-tab" data-target="tab-roadmap">
+                <span>DevOps Roadmap</span>
+                <span class="tab-badge">8 Phases</span>
+            </button>
+            <button class="nav-tab" data-target="tab-docker">
+                <span>Docker Mastery & Commands</span>
+                <span class="tab-badge">Guide</span>
+            </button>
+            <button class="nav-tab" data-target="tab-courses">
+                <span>Courses & Video Hub</span>
+                <span class="tab-badge" id="navCourseCount">6</span>
+            </button>
+            <button class="nav-tab" data-target="tab-media">
+                <span>Upload Pictures & Media</span>
+                <span class="tab-badge" id="navMediaCount">2</span>
+            </button>
+        </nav>
     </header>
 
-    <!-- Main Full-Screen Split Dashboard -->
-    <div class="workspace">
-        <!-- Left Panel: Two-Tier Message Feed & Composer -->
-        <section class="panel">
-            <div class="panel-header">
-                <div class="panel-title">
-                    <span>Database Message Feed</span>
-                    <span class="count-badge" id="count">{{ messages|length }}</span>
-                </div>
-                <button type="button" class="icon-btn" id="sortBtn">Sort: Oldest First</button>
-            </div>
+    <!-- =========================================================
+         MAIN WORKSPACE AREA
+         ========================================================= -->
+    <main class="main-wrapper">
 
-            <div class="toolbar">
-                <input type="text" id="searchInput" class="search-box" placeholder="Filter messages stored in MySQL...">
-                <button type="button" class="icon-btn" id="clearSearchBtn">Reset</button>
-            </div>
+        <!-- =====================================================
+             TAB 1: LIVE TWO-TIER FLASK + MYSQL APPLICATION
+             ===================================================== -->
+        <section id="tab-app" class="tab-view active">
+            <div class="dashboard-grid">
+                <!-- Left Panel: Two-Tier Message Feed & Composer -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span>Database Message Feed (MySQL Persistent)</span>
+                            <span class="count-badge" id="count">{{ messages|length }}</span>
+                        </div>
+                        <button type="button" class="btn" id="sortBtn">Sort: Oldest First</button>
+                    </div>
 
-            <div class="messages-container" id="messages" aria-live="polite">
-                {% for message in messages %}
-                <div class="msg-card" data-index="{{ loop.index }}">
-                    <div class="msg-content">
-                        <p class="msg-text">{{ message[0] }}</p>
-                        <div class="msg-meta">
-                            <span>ROW #{{ loop.index }}</span>
-                            <span>TIER: MYSQL PERSISTENT</span>
+                    <div class="toolbar">
+                        <input type="text" id="searchInput" class="input-field" placeholder="Search messages stored in MySQL database...">
+                        <button type="button" class="btn" id="clearSearchBtn">Reset</button>
+                    </div>
+
+                    <div class="messages-container" id="messages" aria-live="polite">
+                        {% for message in messages %}
+                        <div class="msg-card" data-index="{{ loop.index }}">
+                            <div>
+                                <p class="msg-text">{{ message[0] }}</p>
+                                <div class="msg-meta">
+                                    <span>ROW #{{ loop.index }}</span>
+                                    <span>TIER: MYSQL PERSISTENT</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        {% endfor %}
+                        <div class="empty" id="empty" {% if messages %}hidden{% endif %}>
+                            No messages yet. Send a message below to store it in MySQL via Flask!
                         </div>
                     </div>
-                    <button type="button" class="copy-btn" onclick="copyText(this)">Copy</button>
-                </div>
-                {% endfor %}
-                <div class="empty" id="empty" {% if messages %}hidden{% endif %}>
-                    No messages yet. Be the first to say something.
-                </div>
-            </div>
 
-            <div class="composer">
-                <form id="messageForm">
-                    <label for="new_message" hidden>Message</label>
-                    <div class="input-wrap">
-                        <input type="text" id="new_message" name="new_message" maxlength="250" placeholder="Send a message to Flask & MySQL..." autocomplete="off" required>
-                        <span class="char-counter" id="charCount">0/250</span>
+                    <div class="composer">
+                        <form id="messageForm">
+                            <label for="new_message" hidden>Message</label>
+                            <div class="input-wrap">
+                                <input type="text" id="new_message" name="new_message" class="input-field" maxlength="250" placeholder="Type your message to travel through Flask -> MySQL..." autocomplete="off" required>
+                                <span class="char-counter" id="charCount">0/250</span>
+                            </div>
+                            <input type="submit" value="Send" class="btn btn-primary" style="padding: 11px 26px; font-size: 0.92rem;">
+                        </form>
                     </div>
-                    <input type="submit" value="Send">
-                </form>
+                </div>
+
+                <!-- Right Panel: Architecture Visualizer & Live Telemetry -->
+                <div class="right-stack">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Two-Tier Architecture Flow</div>
+                            <span class="eyebrow">LIVE PIPELINE</span>
+                        </div>
+
+                        <div class="arch-body">
+                            <p style="font-size: 0.88rem; color: var(--muted);">
+                                Send a message. It travels through Flask and is stored in MySQL over a custom Docker bridge network.
+                            </p>
+
+                            <div class="tier-node" id="node-browser">
+                                <div class="tier-left">
+                                    <div class="tier-num">01</div>
+                                    <div>
+                                        <div class="tier-name">BROWSER (Presentation Tier)</div>
+                                        <div class="tier-desc">HTML5 / Multi-Theme CSS3 / Async Fetch API</div>
+                                    </div>
+                                </div>
+                                <span class="tier-tag">CLIENT</span>
+                            </div>
+
+                            <div class="connector">↓ HTTP POST /submit</div>
+
+                            <div class="tier-node" id="node-flask">
+                                <div class="tier-left">
+                                    <div class="tier-num">02</div>
+                                    <div>
+                                        <div class="tier-name">FLASK (Application Tier)</div>
+                                        <div class="tier-desc">Python Backend & Container Runtime</div>
+                                    </div>
+                                </div>
+                                <span class="tier-tag">ACTIVE</span>
+                            </div>
+
+                            <div class="connector">↓ SQL INSERT / COMMIT</div>
+
+                            <div class="tier-node" id="node-db">
+                                <div class="tier-left">
+                                    <div class="tier-num">03</div>
+                                    <div>
+                                        <div class="tier-name">TWO-TIER (MySQL Database)</div>
+                                        <div class="tier-desc">Docker Bridge Network & Persistent Volume</div>
+                                    </div>
+                                </div>
+                                <span class="tier-tag">CONNECTED</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Container Telemetry & Activity Log</div>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric-box">
+                                <div class="metric-label">Last API Latency</div>
+                                <div class="metric-val" id="latencyVal">-- ms</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-label">Session Uptime</div>
+                                <div class="metric-val" id="uptimeVal">00:00:00</div>
+                            </div>
+                        </div>
+
+                        <div class="terminal-log" id="terminalLog">
+                            <div class="log-line"><span class="time">[INIT]</span>Connected to container host: {{ hostname }}</div>
+                            <div class="log-line"><span class="time">[DB]</span>Loaded {{ messages|length }} existing record(s) from MySQL.</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Right Panel: Multi-Level Two-Tier Architecture & Live Logs -->
-        <aside class="right-stack">
-            <section class="panel">
-                <div class="panel-header">
-                    <div class="panel-title">Two-Tier Architecture Flow</div>
-                    <span class="eyebrow">LIVE PIPELINE</span>
+        <!-- =====================================================
+             TAB 2: COMPLETE DEVOPS & CLOUD ENGINEERING ROADMAP
+             ===================================================== -->
+        <section id="tab-roadmap" class="tab-view">
+            <div class="section-hero">
+                <div>
+                    <h2 class="hero-title">Complete DevOps & Platform Engineering Roadmap</h2>
+                    <p class="hero-sub">
+                        Step-by-step industry roadmap from Linux fundamentals to AWS Cloud, Docker, Kubernetes, Terraform, and CI/CD automation. Check off topics as you master them!
+                    </p>
+                </div>
+                <div class="progress-widget">
+                    <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">
+                        <span>Roadmap Mastery</span>
+                        <strong id="roadmapPercent">0%</strong>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="roadmapProgressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roadmap-grid" id="roadmapGrid">
+                <!-- Phase 1 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 01</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Foundation</span>
+                    </div>
+                    <h3>Linux Administration & Shell Scripting</h3>
+                    <p>Every cloud server runs on Linux. Master file systems, permissions, processes, and Bash automation.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>File permissions (chmod, chown), users, groups & sudoers</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Process & service management (ps, top, htop, systemctl, journalctl)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Networking tools (ssh, scp, curl, netstat, ss, dig, iptables)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Bash scripting (loops, conditionals, cron jobs, grep/awk/sed)</span></li>
+                    </ul>
                 </div>
 
-                <div class="arch-body">
-                    <p class="subtitle">Send a message. It travels through Flask and is stored in MySQL.</p>
+                <!-- Phase 2 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 02</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Version Control</span>
+                    </div>
+                    <h3>Git, GitHub & Collaboration Workflows</h3>
+                    <p>Source code management and branching strategies essential for automated CI/CD pipelines.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>Git core (clone, commit, push, pull, status, log, diff)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Branching, merging, rebasing & resolving merge conflicts</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Pull Requests (PRs), code reviews & GitFlow strategy</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>SSH key authentication & GitHub webhooks</span></li>
+                    </ul>
+                </div>
 
-                    <div class="pipeline">
-                        <div class="tier-node" id="node-browser">
-                            <div class="tier-left">
-                                <div class="tier-num">01</div>
-                                <div>
-                                    <div class="tier-name">BROWSER (Presentation Tier)</div>
-                                    <div class="tier-desc">HTML5 / CSS3 / Async Fetch API</div>
-                                </div>
+                <!-- Phase 3 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 03</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Containers</span>
+                    </div>
+                    <h3>Docker & Containerization</h3>
+                    <p>Package applications with all dependencies into lightweight, portable containers.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>Writing optimized Dockerfiles & Multi-Stage builds</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Persistent data using Docker Volumes & Bind Mounts</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Custom Bridge Networks for multi-tier apps (Flask + MySQL)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Multi-container orchestration with Docker Compose</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 04</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Automation</span>
+                    </div>
+                    <h3>CI/CD Pipelines (GitHub Actions / Jenkins)</h3>
+                    <p>Automate testing, Docker image building, security scanning, and deployments on every push.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>Continuous Integration: automated linting & unit testing</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Building & pushing Docker images to Docker Hub / AWS ECR</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Jenkins declarative pipelines (Jenkinsfile) & GitHub Actions YAML</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Zero-downtime deployment strategies (Blue/Green & Canary)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 05</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Cloud Platform</span>
+                    </div>
+                    <h3>AWS Cloud Infrastructure</h3>
+                    <p>Architect scalable, highly available, and secure cloud infrastructure on Amazon Web Services.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>IAM (Users, Roles, Policies, least privilege security)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>VPC Networking (Subnets, Route Tables, IGW, NAT, Security Groups)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Compute & Storage (EC2, Auto Scaling, ALB, S3, EBS, RDS)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Container Services (ECS Fargate, ECR & EKS)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 06</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">IaC</span>
+                    </div>
+                    <h3>Infrastructure as Code (Terraform & Ansible)</h3>
+                    <p>Provision cloud resources declaratively with Terraform and configure servers with Ansible.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>Terraform HCL syntax, providers, variables & outputs</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Remote State Management (S3 backend + DynamoDB locking)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Reusable Terraform Modules for VPC & EKS clusters</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Ansible Inventory, Ad-hoc commands & YAML Playbooks</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 7 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 07</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Orchestration</span>
+                    </div>
+                    <h3>Kubernetes (K8s) Production Clusters</h3>
+                    <p>Scale, heal, and manage containerized microservices across clusters.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>K8s Architecture (Control Plane, API Server, etcd, Kubelet)</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Core Workloads: Pods, ReplicaSets, Deployments & StatefulSets</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Networking & Storage: Services (ClusterIP, LoadBalancer), Ingress, PV/PVC</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Package management with Helm Charts & ConfigMaps/Secrets</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 8 -->
+                <div class="roadmap-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 08</span>
+                        <span style="font-size: 0.78rem; color: var(--muted);">Observability</span>
+                    </div>
+                    <h3>Monitoring, Logging & Platform Engineering</h3>
+                    <p>Gain real-time visibility into system health, metrics, alerts, and developer self-service.</p>
+                    <ul class="checklist">
+                        <li><input type="checkbox" class="road-chk"><span>Metrics collection with Prometheus & Node Exporter</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>Building interactive real-time dashboards in Grafana</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>AWS CloudWatch Alarms, Log Groups & centralized logging</span></li>
+                        <li><input type="checkbox" class="road-chk"><span>GitOps continuous delivery with ArgoCD</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: DOCKER MASTERY, COMMANDS & BEST PRACTICES
+             ===================================================== -->
+        <section id="tab-docker" class="tab-view">
+            <div class="section-hero">
+                <div>
+                    <h2 class="hero-title">Docker Mastery: Essential Commands & Production Rules</h2>
+                    <p class="hero-sub">
+                        Everything you need to build, network, persist, debug, and optimize Docker containers in real-world DevOps environments.
+                    </p>
+                </div>
+                <span class="eyebrow">DOCKER ENGINE & COMPOSE</span>
+            </div>
+
+            <div class="docker-layout">
+                <!-- Left: Essential Docker CLI Cheatsheet -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Essential Docker CLI Commands</div>
+                        <span class="count-badge">Click to Copy</span>
+                    </div>
+
+                    <div class="cmd-list">
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">1. Build Image (With No-Cache Option)</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
-                            <span class="tier-tag">CLIENT</span>
+                            <div class="code-block">docker build --no-cache -t arham-flask-app:v1 .</div>
+                            <div class="cmd-note">Builds an image from the Dockerfile in the current directory without reusing stale cache layers.</div>
                         </div>
 
-                        <div class="connector">↓ HTTP POST /submit</div>
-
-                        <div class="tier-node" id="node-flask">
-                            <div class="tier-left">
-                                <div class="tier-num">02</div>
-                                <div>
-                                    <div class="tier-name">FLASK (Application Tier)</div>
-                                    <div class="tier-desc">Python Backend & Container Runtime</div>
-                                </div>
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">2. Create Custom Bridge Network</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
-                            <span class="tier-tag">ACTIVE</span>
+                            <div class="code-block">docker network create twotier</div>
+                            <div class="cmd-note">Allows containers (like Flask & MySQL) to communicate directly using container names as hostnames.</div>
                         </div>
 
-                        <div class="connector">↓ SQL INSERT / COMMIT</div>
-
-                        <div class="tier-node" id="node-db">
-                            <div class="tier-left">
-                                <div class="tier-num">03</div>
-                                <div>
-                                    <div class="tier-name">TWO-TIER (MySQL Database)</div>
-                                    <div class="tier-desc">Docker Bridge Network & Persistent Volume</div>
-                                </div>
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">3. Run MySQL with Volume & Network</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
-                            <span class="tier-tag">CONNECTED</span>
+                            <div class="code-block">docker run -d --name mysql1 --network=twotier -v mysql_vol:/var/lib/mysql -e MYSQL_DATABASE=mydb -e MYSQL_ROOT_PASSWORD=admin -p 3306:3306 mysql:8.0</div>
+                            <div class="cmd-note">Runs MySQL 8.0 in detached mode with named volume persistence so data survives container deletion.</div>
+                        </div>
+
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">4. Inspect Container Logs & Live Shell</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-block">docker logs -f &lt;container_name&gt;
+docker exec -it &lt;container_name&gt; /bin/bash</div>
+                            <div class="cmd-note">Follow real-time stdout/stderr logs or open an interactive terminal inside a running container.</div>
+                        </div>
+
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">5. Docker Compose Full Lifecycle</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-block">docker compose up -d --build
+docker compose ps
+docker compose down</div>
+                            <div class="cmd-note">Builds images, creates networks/volumes, and starts all multi-tier services in a single command.</div>
+                        </div>
+
+                        <div class="cmd-item">
+                            <div class="cmd-top">
+                                <span class="cmd-title">6. System Cleanup & Disk Reclamation</span>
+                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-block">docker system prune -f
+docker network prune -f</div>
+                            <div class="cmd-note">Removes stopped containers, dangling images, and unused networks to free up disk space.</div>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <section class="panel">
-                <div class="panel-header">
-                    <div class="panel-title">Container Telemetry & Activity Log</div>
-                </div>
-
-                <div class="metrics-grid">
-                    <div class="metric-box">
-                        <div class="metric-label">Last API Latency</div>
-                        <div class="metric-val" id="latencyVal">-- ms</div>
+                <!-- Right: Production Best Practices -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">What You MUST Do in Docker (Best Practices)</div>
                     </div>
-                    <div class="metric-box">
-                        <div class="metric-label">Session Uptime</div>
-                        <div class="metric-val" id="uptimeVal">00:00:00</div>
+
+                    <div class="practice-box">
+                        <div class="practice-card">
+                            <h4>1. Always Use a .dockerignore File</h4>
+                            <p>Never send <code>mysql_data/</code>, <code>.git</code>, <code>node_modules</code>, or <code>.env</code> secrets to the Docker build context. It prevents permission denied errors and keeps builds fast.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>2. Choose the Right Base Image (Slim vs Distroless)</h4>
+                            <p>Use <code>node:18-slim</code> or <code>python:3.13-slim</code> when your app needs shell/npm utilities. Use <code>Distroless</code> only when running a standalone compiled binary or single JS server file.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>3. Leverage Multi-Stage Builds</h4>
+                            <p>Compile code and install build dependencies in Stage 1 (<code>AS builder</code>), then copy only the production artifacts into Stage 2 to reduce image size by up to 80%.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>4. Bind Web Servers to 0.0.0.0</h4>
+                            <p>Inside a container, binding to <code>127.0.0.1</code> (localhost) blocks external traffic. Always configure Flask/Node apps to listen on <code>0.0.0.0</code> so port mapping (<code>-p 5000:5000</code>) works.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>5. Use Named Volumes for Databases</h4>
+                            <p>Instead of raw host folders that cause Linux root permission conflicts with MySQL's <code>#innodb_redo</code> files, prefer Docker-managed named volumes (<code>-v db_data:/var/lib/mysql</code>).</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>6. Optimize Layer Caching</h4>
+                            <p>Copy <code>requirements.txt</code> or <code>package.json</code> and run install <strong>before</strong> copying your source code (<code>COPY . .</code>) so dependencies aren't re-downloaded on every minor code edit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 4: COURSES & VIDEO LEARNING HUB
+             ===================================================== -->
+        <section id="tab-courses" class="tab-view">
+            <div class="course-form-bar">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2 style="font-size: 1.25rem; font-weight: 800;">DevOps Courses & Video Library</h2>
+                        <p style="font-size: 0.85rem; color: var(--muted);">Curated engineering playlists + Add your own custom courses or YouTube tutorial links below.</p>
+                    </div>
+                    <span class="eyebrow">LEARNING PORTAL</span>
+                </div>
+
+                <form id="addCourseForm" class="form-grid-4">
+                    <input type="text" id="courseTitle" class="input-field" placeholder="Course / Video Title (e.g. Kubernetes Full Course)" required>
+                    <select id="courseCategory" class="input-field">
+                        <option value="Docker & Containers">Docker & Containers</option>
+                        <option value="AWS Cloud">AWS Cloud</option>
+                        <option value="Kubernetes">Kubernetes</option>
+                        <option value="Terraform & IaC">Terraform & IaC</option>
+                        <option value="CI/CD & Linux">CI/CD & Linux</option>
+                    </select>
+                    <input type="url" id="courseUrl" class="input-field" placeholder="Video / Course URL (https://...)" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 20px;">+ Add Course</button>
+                </form>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Pre-loaded Engineering Courses -->
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">DOCKER MASTERCLASS</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">Docker & Containers</div>
+                            <h3 class="course-title">Docker & Docker Compose Zero to Hero</h3>
+                            <p class="course-desc">Complete guide to Dockerfiles, multi-stage builds, custom bridge networks, volumes, and 2-tier deployments.</p>
+                        </div>
+                        <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="terminal-log" id="terminalLog">
-                    <div class="log-line"><span class="time">[INIT]</span>Connected to container host: {{ hostname }}</div>
-                    <div class="log-line"><span class="time">[DB]</span>Loaded {{ messages|length }} existing record(s) from MySQL.</div>
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">AWS CLOUD</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">AWS Cloud</div>
+                            <h3 class="course-title">AWS Solutions Architect & Cloud DevOps</h3>
+                            <p class="course-desc">Hands-on labs covering EC2, VPC networking, IAM security, S3, RDS, ECS Fargate, and Auto Scaling.</p>
+                        </div>
+                        <a href="https://aws.amazon.com/training/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    </div>
                 </div>
-            </section>
-        </aside>
-    </div>
 
-    <!-- Bottom Footer -->
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">KUBERNETES</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">Kubernetes</div>
+                            <h3 class="course-title">Kubernetes Production Administration (CKA)</h3>
+                            <p class="course-desc">Master Pods, Deployments, Services, Ingress Controllers, Helm Charts, and EKS cluster management.</p>
+                        </div>
+                        <a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">TERRAFORM IAC</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">Terraform & IaC</div>
+                            <h3 class="course-title">Infrastructure as Code with Terraform</h3>
+                            <p class="course-desc">Automate AWS infrastructure provisioning using reusable modules, workspaces, and S3 remote state locking.</p>
+                        </div>
+                        <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">CI/CD PIPELINES</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">CI/CD & Linux</div>
+                            <h3 class="course-title">GitHub Actions & Jenkins Automated CI/CD</h3>
+                            <p class="course-desc">Build automated test, Docker image build, Trivy security scan, and cloud deployment pipelines.</p>
+                        </div>
+                        <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="video-thumb">
+                        <div class="play-circle">▶</div>
+                        <span class="eyebrow">LINUX & BASH</span>
+                    </div>
+                    <div class="course-body">
+                        <div>
+                            <div class="course-cat">CI/CD & Linux</div>
+                            <h3 class="course-title">Linux Server Administration for Interviews</h3>
+                            <p class="course-desc">Essential Linux troubleshooting, systemd services, networking diagnostics, and shell scripting for DevOps roles.</p>
+                        </div>
+                        <a href="https://linuxjourney.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 5: UPLOAD PICTURES, DIAGRAMS & MEDIA GALLERY
+             ===================================================== -->
+        <section id="tab-media" class="tab-view">
+            <div class="upload-zone" id="dropZone">
+                <span class="eyebrow">MEDIA & ARCHITECTURE GALLERY</span>
+                <h2 style="font-size: 1.4rem; font-weight: 800; margin-top: 10px;">Upload Project Pictures, Screenshots & Diagrams</h2>
+                <p style="color: var(--muted); font-size: 0.9rem; max-width: 620px; margin: 6px auto 0;">
+                    Select any image (PNG, JPG, WEBP, SVG) or project file from your laptop to preview and showcase it in your DevOps portfolio gallery.
+                </p>
+
+                <div class="upload-controls">
+                    <input type="file" id="mediaFileInput" accept="image/*,.pdf,.txt,.yml,.yaml" multiple hidden>
+                    <button type="button" class="btn btn-primary" style="padding: 11px 22px; font-size: 0.9rem;" onclick="document.getElementById('mediaFileInput').click()">
+                        + Choose Pictures / Files to Upload
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="mediaGallery">
+                <!-- Default Architecture Diagram Cards -->
+                <div class="media-card">
+                    <div class="media-preview" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #38bdf8; flex-direction: column; gap: 6px;">
+                        <strong>[ARCHITECTURE DIAGRAM]</strong>
+                        <span>Browser ➔ Flask (5000) ➔ MySQL (3306)</span>
+                    </div>
+                    <div class="media-info">
+                        <div>
+                            <div class="media-name">two-tier-docker-network.png</div>
+                            <div class="media-size">Built-in Blueprint &bull; Bridge: twotier</div>
+                        </div>
+                        <span class="eyebrow">VERIFIED</span>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <div class="media-preview" style="background: linear-gradient(135deg, #1f172a, #0f172a); color: #ff8a1f; flex-direction: column; gap: 6px;">
+                        <strong>[CI/CD PIPELINE BLUEPRINT]</strong>
+                        <span>Git Push ➔ Build Image ➔ Deploy Container</span>
+                    </div>
+                    <div class="media-info">
+                        <div>
+                            <div class="media-name">devops-cicd-workflow.svg</div>
+                            <div class="media-size">Built-in Blueprint &bull; Automated</div>
+                        </div>
+                        <span class="eyebrow">VERIFIED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
     <footer>
         <span class="served-by"><span class="dot"></span>Served by {{ hostname }}</span>
         <span>1ST PROJECT BY ARHAM IRFAN {DEVOPS} &bull; <strong>arhamjatt2</strong></span>
     </footer>
 
+    <!-- =========================================================
+         INTERACTIVE JAVASCRIPT ENGINE
+         ========================================================= -->
     <script>
+        /* ---------------------------------------------------------
+           1. THEME SWITCHER (PERSISTENT IN LOCALSTORAGE)
+           --------------------------------------------------------- */
+        const themeSelector = document.getElementById("themeSelector");
+        const savedTheme = localStorage.getItem("arham_devops_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        themeSelector.value = savedTheme;
+
+        themeSelector.addEventListener("change", (e) => {
+            const selected = e.target.value;
+            document.documentElement.setAttribute("data-theme", selected);
+            localStorage.setItem("arham_devops_theme", selected);
+            addLog("[THEME]", `Switched interface theme to ${selected.toUpperCase()}.`);
+        });
+
+        /* ---------------------------------------------------------
+           2. NAVIGATION TABS CONTROLLER
+           --------------------------------------------------------- */
+        const navTabs = document.querySelectorAll(".nav-tab");
+        const tabViews = document.querySelectorAll(".tab-view");
+
+        navTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                navTabs.forEach(t => t.classList.remove("active"));
+                tabViews.forEach(v => v.classList.remove("active"));
+
+                tab.classList.add("active");
+                const targetId = tab.getAttribute("data-target");
+                document.getElementById(targetId).classList.add("active");
+            });
+        });
+
+        /* ---------------------------------------------------------
+           3. LIVE TWO-TIER APP (FLASK + MYSQL)
+           --------------------------------------------------------- */
         const form = document.getElementById("messageForm");
         const input = document.getElementById("new_message");
         const list = document.getElementById("messages");
         const empty = document.getElementById("empty");
         const count = document.getElementById("count");
+        const navMsgCount = document.getElementById("navMsgCount");
         const button = form.querySelector("input[type='submit']");
         const charCount = document.getElementById("charCount");
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
         const sortBtn = document.getElementById("sortBtn");
-        const themeToggle = document.getElementById("themeToggle");
         const latencyVal = document.getElementById("latencyVal");
         const uptimeVal = document.getElementById("uptimeVal");
         const terminalLog = document.getElementById("terminalLog");
@@ -755,11 +1752,8 @@
         const nodeDb = document.getElementById("node-db");
 
         let isNewestFirst = false;
-
-        // Scroll to latest message initially
         list.scrollTop = list.scrollHeight;
 
-        // Helper: Append line to live DevOps log
         function addLog(tag, text) {
             const now = new Date().toLocaleTimeString();
             const line = document.createElement("div");
@@ -769,7 +1763,6 @@
             terminalLog.scrollTop = terminalLog.scrollHeight;
         }
 
-        // Helper: Animate 2-Tier Data Flow
         function triggerPipelineAnimation() {
             nodeBrowser.classList.add("active");
             setTimeout(() => {
@@ -785,36 +1778,31 @@
             }, 850);
         }
 
-        // Character Counter
         input.addEventListener("input", () => {
             charCount.textContent = `${input.value.length}/250`;
         });
 
-        // Theme Switcher
-        themeToggle.addEventListener("click", () => {
-            const html = document.documentElement;
-            const current = html.getAttribute("data-theme");
-            const next = current === "dark" ? "light" : "dark";
-            html.setAttribute("data-theme", next);
-            addLog("[UI]", `Switched theme to ${next.toUpperCase()} mode.`);
-        });
-
-        // Copy Message Button
         function copyText(btn) {
             const text = btn.parentElement.querySelector(".msg-text").textContent;
             navigator.clipboard.writeText(text);
-            const original = btn.textContent;
+            const orig = btn.textContent;
             btn.textContent = "Copied!";
-            setTimeout(() => btn.textContent = original, 1200);
+            setTimeout(() => btn.textContent = orig, 1200);
         }
 
-        // Search / Filter Messages
+        function copyCode(btn) {
+            const code = btn.closest(".cmd-item").querySelector(".code-block").textContent;
+            navigator.clipboard.writeText(code);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = orig, 1200);
+        }
+
         searchInput.addEventListener("input", () => {
-            const query = searchInput.value.toLowerCase();
-            const cards = list.querySelectorAll(".msg-card");
-            cards.forEach(card => {
-                const text = card.querySelector(".msg-text").textContent.toLowerCase();
-                card.style.display = text.includes(query) ? "flex" : "none";
+            const q = searchInput.value.toLowerCase();
+            list.querySelectorAll(".msg-card").forEach(card => {
+                const txt = card.querySelector(".msg-text").textContent.toLowerCase();
+                card.style.display = txt.includes(q) ? "flex" : "none";
             });
         });
 
@@ -823,7 +1811,6 @@
             list.querySelectorAll(".msg-card").forEach(card => card.style.display = "flex");
         });
 
-        // Sort Order Toggle
         sortBtn.addEventListener("click", () => {
             isNewestFirst = !isNewestFirst;
             sortBtn.textContent = isNewestFirst ? "Sort: Newest First" : "Sort: Oldest First";
@@ -831,7 +1818,6 @@
             cards.reverse().forEach(card => list.appendChild(card));
         });
 
-        // Session Uptime Counter
         let seconds = 0;
         setInterval(() => {
             seconds++;
@@ -841,10 +1827,8 @@
             uptimeVal.textContent = `${hrs}:${mins}:${secs}`;
         }, 1000);
 
-        // Form Submission to Flask /submit
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
-
             const message = input.value.trim();
             if (message === "") {
                 alert("Message cannot be empty!");
@@ -872,8 +1856,6 @@
                     card.dataset.index = totalCards;
 
                     const contentDiv = document.createElement("div");
-                    contentDiv.className = "msg-content";
-
                     const p = document.createElement("p");
                     p.className = "msg-text";
                     p.textContent = data.message;
@@ -884,7 +1866,7 @@
 
                     const copyBtn = document.createElement("button");
                     copyBtn.type = "button";
-                    copyBtn.className = "copy-btn";
+                    copyBtn.className = "btn";
                     copyBtn.textContent = "Copy";
                     copyBtn.onclick = function () { copyText(this); };
 
@@ -902,6 +1884,7 @@
 
                     empty.hidden = true;
                     count.textContent = totalCards;
+                    navMsgCount.textContent = totalCards;
                     input.value = "";
                     charCount.textContent = "0/250";
                     input.focus();
@@ -916,6 +1899,131 @@
                 button.disabled = false;
             }
         });
+
+        /* ---------------------------------------------------------
+           4. ROADMAP CHECKLIST PROGRESS TRACKER
+           --------------------------------------------------------- */
+        const roadCheckboxes = document.querySelectorAll(".road-chk");
+        const roadmapPercent = document.getElementById("roadmapPercent");
+        const roadmapProgressBar = document.getElementById("roadmapProgressBar");
+
+        function updateRoadmapProgress() {
+            const total = roadCheckboxes.length;
+            let checked = 0;
+            roadCheckboxes.forEach((chk, idx) => {
+                if (chk.checked) {
+                    checked++;
+                    chk.parentElement.classList.add("completed");
+                } else {
+                    chk.parentElement.classList.remove("completed");
+                }
+            });
+            const pct = Math.round((checked / total) * 100);
+            roadmapPercent.textContent = `${pct}%`;
+            roadmapProgressBar.style.width = `${pct}%`;
+        }
+
+        roadCheckboxes.forEach(chk => {
+            chk.addEventListener("change", updateRoadmapProgress);
+        });
+
+        /* ---------------------------------------------------------
+           5. DYNAMIC COURSE & VIDEO ADDER
+           --------------------------------------------------------- */
+        const addCourseForm = document.getElementById("addCourseForm");
+        const coursesGrid = document.getElementById("coursesGrid");
+        const navCourseCount = document.getElementById("navCourseCount");
+
+        addCourseForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const title = document.getElementById("courseTitle").value.trim();
+            const cat = document.getElementById("courseCategory").value;
+            const url = document.getElementById("courseUrl").value.trim();
+
+            if (!title || !url) return;
+
+            const card = document.createElement("div");
+            card.className = "course-card";
+            card.innerHTML = `
+                <div class="video-thumb">
+                    <div class="play-circle">▶</div>
+                    <span class="eyebrow">CUSTOM RESOURCE</span>
+                </div>
+                <div class="course-body">
+                    <div>
+                        <div class="course-cat">${cat}</div>
+                        <h3 class="course-title"></h3>
+                        <p class="course-desc">Added to Arham Irfan's DevOps Academy Library.</p>
+                    </div>
+                    <a href="${url}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                </div>
+            `;
+            card.querySelector(".course-title").textContent = title;
+            coursesGrid.prepend(card);
+
+            navCourseCount.textContent = coursesGrid.children.length;
+            addCourseForm.reset();
+            addLog("[ACADEMY]", `Added new course: ${title}`);
+        });
+
+        /* ---------------------------------------------------------
+           6. PICTURE & FILE UPLOAD GALLERY
+           --------------------------------------------------------- */
+        const mediaFileInput = document.getElementById("mediaFileInput");
+        const mediaGallery = document.getElementById("mediaGallery");
+        const navMediaCount = document.getElementById("navMediaCount");
+
+        mediaFileInput.addEventListener("change", (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                const sizeKB = (file.size / 1024).toFixed(1) + " KB";
+                const card = document.createElement("div");
+                card.className = "media-card";
+
+                if (file.type.startsWith("image/")) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        card.innerHTML = `
+                            <img src="${ev.target.result}" alt="${file.name}" class="media-preview">
+                            <div class="media-info">
+                                <div>
+                                    <div class="media-name"></div>
+                                    <div class="media-size">${sizeKB} &bull; Uploaded Image</div>
+                                </div>
+                                <button type="button" class="btn" onclick="this.closest('.media-card').remove(); updateMediaCount();">Remove</button>
+                            </div>
+                        `;
+                        card.querySelector(".media-name").textContent = file.name;
+                        mediaGallery.prepend(card);
+                        updateMediaCount();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    card.innerHTML = `
+                        <div class="media-preview" style="flex-direction: column; gap: 6px;">
+                            <strong>[DOCUMENT / CONFIG FILE]</strong>
+                            <span>${file.type || "Project File"}</span>
+                        </div>
+                        <div class="media-info">
+                            <div>
+                                <div class="media-name"></div>
+                                <div class="media-size">${sizeKB} &bull; Uploaded File</div>
+                            </div>
+                            <button type="button" class="btn" onclick="this.closest('.media-card').remove(); updateMediaCount();">Remove</button>
+                        </div>
+                    `;
+                    card.querySelector(".media-name").textContent = file.name;
+                    mediaGallery.prepend(card);
+                    updateMediaCount();
+                }
+                addLog("[MEDIA]", `Uploaded file: ${file.name} (${sizeKB})`);
+            });
+            mediaFileInput.value = "";
+        });
+
+        function updateMediaCount() {
+            navMediaCount.textContent = mediaGallery.children.length;
+        }
     </script>
 </body>
 
