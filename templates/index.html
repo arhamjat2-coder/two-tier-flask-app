@@ -1,240 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
-    <title>1ST PROJECT BY ARHAM IRFAN {DEVOPS} </title>
+    <title>1ST PROJECT BY ARHAM IRFAN {DEVOPS}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #0b0d12;
-            --bg-glow: rgba(255, 140, 0, 0.14);
-            --surface: #141821;
-            --surface-2: #1b2030;
-            --border: #272d3d;
+        :root, [data-theme="dark"] {
+            --bg: #080a0f;
+            --bg-glow: rgba(255, 138, 31, 0.12);
+            --surface: #11151e;
+            --surface-2: #181e2b;
+            --surface-3: #202737;
+            --border: #262e40;
             --text: #eef0f5;
-            --muted: #8b93a7;
+            --muted: #8b94a8;
             --accent: #ff8a1f;
-            --accent-2: #ff5a1f;
-            --accent-ink: #1a0f02;
+            --accent-2: #ff551f;
+            --accent-ink: #1a0d02;
             --ok: #3ddc97;
-            --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            --info: #38bdf8;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
         }
 
-        @media (prefers-color-scheme: light) {
-            :root {
-                --bg: #f6f7fb;
-                --bg-glow: rgba(255, 138, 31, 0.18);
-                --surface: #ffffff;
-                --surface-2: #f1f3f9;
-                --border: #e1e5ee;
-                --text: #141821;
-                --muted: #5d6679;
-                --shadow: 0 20px 50px rgba(20, 24, 33, 0.10);
-            }
+        [data-theme="light"] {
+            --bg: #f3f5fa;
+            --bg-glow: rgba(255, 138, 31, 0.15);
+            --surface: #ffffff;
+            --surface-2: #f7f9fc;
+            --surface-3: #edf1f7;
+            --border: #dde3ee;
+            --text: #121620;
+            --muted: #5c667a;
+            --accent: #f97316;
+            --accent-2: #ea580c;
+            --accent-ink: #ffffff;
+            --ok: #10b981;
+            --info: #0284c7;
+            --shadow: 0 20px 50px rgba(18, 22, 32, 0.08);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background:
-                radial-gradient(900px 500px at 50% -10%, var(--bg-glow), transparent 70%),
+                radial-gradient(1100px 600px at 20% -10%, var(--bg-glow), transparent 70%),
+                radial-gradient(900px 500px at 90% 110%, rgba(56, 189, 248, 0.07), transparent 70%),
                 var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
+            flex-direction: column;
             line-height: 1.5;
+            transition: background 0.25s, color 0.25s;
         }
 
-        .card {
-            width: 100%;
-            max-width: 640px;
+        /* Top Navigation Bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 16px 32px;
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
         }
 
-        header {
-            padding: 32px 32px 24px;
-            border-bottom: 1px solid var(--border);
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
-            color: var(--muted);
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(255, 138, 31, 0.12);
+            border: 1px solid rgba(255, 138, 31, 0.3);
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
         }
 
-        h1 {
-            font-size: clamp(1.6rem, 5vw, 2.1rem);
+        .brand-title {
+            font-size: 1.15rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
+            letter-spacing: -0.01em;
         }
 
-        h1 span {
+        .brand-title span {
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        .subtitle {
-            margin-top: 8px;
+        .handle-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
             color: var(--muted);
-            font-size: 0.95rem;
+            background: var(--surface-2);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
         }
 
-        .tiers {
+        .top-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-            font-size: 0.8rem;
-        }
-
-        .tier {
-            padding: 4px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            font-weight: 500;
-        }
-
-        .tiers .line { flex: 0 0 24px; height: 1px; background: var(--border); }
-
-        main { padding: 24px 32px 8px; }
-
-        .feed-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-        }
-
-        .messages {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 300px;
-            overflow-y: auto;
-            padding-right: 4px;
-            scroll-behavior: smooth;
-        }
-
-        .messages p {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-size: 0.95rem;
-            overflow-wrap: anywhere;
-            animation: pop 0.25s ease-out;
-        }
-
-        .empty {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-            padding: 28px 0;
-            border: 1px dashed var(--border);
-            border-radius: 10px;
-        }
-
-        .empty[hidden] { display: none; }
-
-        @keyframes pop {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: none; }
-        }
-
-        form {
-            display: flex;
-            gap: 10px;
-            padding: 16px 32px 28px;
-        }
-
-        input[type="text"] {
-            flex: 1;
-            min-width: 0;
-            padding: 12px 14px;
-            font: inherit;
-            color: var(--text);
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-
-        input[type="text"]::placeholder { color: var(--muted); }
-
-        input[type="text"]:focus-visible {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px rgba(255, 138, 31, 0.22);
-        }
-
-        input[type="submit"] {
-            padding: 12px 22px;
-            font: inherit;
-            font-weight: 600;
-            color: var(--accent-ink);
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        input[type="submit"]:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255, 106, 31, 0.35); }
-        input[type="submit"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-        input[type="submit"]:disabled { opacity: 0.6; cursor: progress; transform: none; }
-
-        footer {
-            display: flex;
-            justify-content: space-between;
             gap: 12px;
-            flex-wrap: wrap;
-            padding: 14px 32px;
-            background: var(--surface-2);
-            border-top: 1px solid var(--border);
-            font-size: 0.78rem;
-            color: var(--muted);
         }
 
-        .served-by {
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
         }
 
         .dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--ok);
             box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.6);
@@ -246,54 +153,586 @@
             100% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0); }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        .icon-btn {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        @media (max-width: 480px) {
-            header, main, form, footer { padding-left: 20px; padding-right: 20px; }
+        .icon-btn:hover {
+            border-color: var(--accent);
+            background: var(--surface-3);
+        }
+
+        /* Full-Screen Dashboard Workspace */
+        .workspace {
+            flex: 1;
+            width: 100%;
+            max-width: 1540px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .count-badge {
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* Search & Filter Toolbar */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 14px 24px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Messages Feed */
+        .messages-container {
+            flex: 1;
+            padding: 20px 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 335px);
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .msg-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            animation: pop 0.25s ease-out;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+
+        .msg-card:hover {
+            border-color: var(--accent);
+            transform: translateX(2px);
+        }
+
+        .msg-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .msg-text {
+            font-size: 0.95rem;
+            overflow-wrap: anywhere;
+            color: var(--text);
+        }
+
+        .msg-meta {
+            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            display: flex;
+            gap: 12px;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .empty {
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+            padding: 48px 20px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .empty[hidden] { display: none; }
+
+        @keyframes pop {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* Message Input Form */
+        .composer {
+            padding: 18px 24px;
+            background: var(--surface-2);
+            border-top: 1px solid var(--border);
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-wrap {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px 68px 13px 16px;
+            font: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input[type="text"]:focus-visible {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.2);
+        }
+
+        .char-counter {
+            position: absolute;
+            right: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        input[type="submit"] {
+            padding: 13px 26px;
+            font: inherit;
+            font-weight: 600;
+            color: var(--accent-ink);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(255, 106, 31, 0.35);
+        }
+
+        input[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: progress;
+            transform: none;
+        }
+
+        /* Right Column: Multi-Level DevOps Architecture & Telemetry */
+        .right-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .arch-body {
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Tier Pipeline */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tier-node {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .tier-node.active {
+            border-color: var(--accent);
+            background: rgba(255, 138, 31, 0.1);
+            box-shadow: 0 0 20px rgba(255, 138, 31, 0.15);
+        }
+
+        .tier-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tier-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+        }
+
+        .tier-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .tier-desc {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .tier-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--ok);
+        }
+
+        .connector {
+            align-self: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 20px 24px;
+        }
+
+        .metric-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .metric-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Terminal Event Log */
+        .terminal-log {
+            margin: 0 24px 22px;
+            background: #07090d;
+            color: #a5f3fc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            height: 115px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .log-line span.time {
+            color: #64748b;
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 32px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .served-by {
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .workspace {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+            .messages-container {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar, footer { padding: 14px 18px; }
             form { flex-direction: column; }
+            .metrics-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-    <div class="card">
-        <header>
-            <div class="eyebrow">MY 1ST APP</div>
-            <h1>DevOps - <span>THIS IS ARHAM IRFAN PAGE : 1ST APP BY ARHAM PRESENT </span> by @arhamjat2</h1>
-            <p class="subtitle">Send a message. It travels through Flask and is stored in MySQL.</p>
-            <div class="tiers" aria-hidden="true">
-                <span class="tier">BROWSER</span><span class="line"></span>
-                <span class="tier">FLASK</span><span class="line"></span>
-                <span class="tier">TWO-TIER</span>
-            </div>
-        </header>
+    <!-- Top Header Bar -->
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="eyebrow">MY 1ST APP</span>
+            <h1 class="brand-title">DevOps - <span>THIS IS ARHAM IRFAN PAGE : 1ST APP BY ARHAM PRESENT</span></h1>
+            <span class="handle-badge">by @arhamjat2</span>
+        </div>
 
-        <main>
-            <div class="feed-head">
-                <span>Messages</span>
-                <span id="count">{{ messages|length }}</span>
+        <div class="top-controls">
+            <div class="status-pill">
+                <span class="dot"></span>
+                <span>Host: <strong>{{ hostname }}</strong></span>
             </div>
-            <div class="messages" id="messages" aria-live="polite">
+            <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme">Toggle Theme</button>
+        </div>
+    </header>
+
+    <!-- Main Full-Screen Split Dashboard -->
+    <div class="workspace">
+        <!-- Left Panel: Two-Tier Message Feed & Composer -->
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <span>Database Message Feed</span>
+                    <span class="count-badge" id="count">{{ messages|length }}</span>
+                </div>
+                <button type="button" class="icon-btn" id="sortBtn">Sort: Oldest First</button>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="searchInput" class="search-box" placeholder="Filter messages stored in MySQL...">
+                <button type="button" class="icon-btn" id="clearSearchBtn">Reset</button>
+            </div>
+
+            <div class="messages-container" id="messages" aria-live="polite">
                 {% for message in messages %}
-                    <p>{{ message[0] }}</p>
+                <div class="msg-card" data-index="{{ loop.index }}">
+                    <div class="msg-content">
+                        <p class="msg-text">{{ message[0] }}</p>
+                        <div class="msg-meta">
+                            <span>ROW #{{ loop.index }}</span>
+                            <span>TIER: MYSQL PERSISTENT</span>
+                        </div>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyText(this)">Copy</button>
+                </div>
                 {% endfor %}
+                <div class="empty" id="empty" {% if messages %}hidden{% endif %}>
+                    No messages yet. Be the first to say something.
+                </div>
             </div>
-            <div class="empty" id="empty" {% if messages %}hidden{% endif %}>No messages yet. Be the first to say something.</div>
-        </main>
 
-        <form id="messageForm">
-            <label for="new_message" hidden>Message</label>
-            <input type="text" id="new_message" name="new_message" placeholder="Type your message..." autocomplete="off" required>
-            <input type="submit" value="Send">
-        </form>
+            <div class="composer">
+                <form id="messageForm">
+                    <label for="new_message" hidden>Message</label>
+                    <div class="input-wrap">
+                        <input type="text" id="new_message" name="new_message" maxlength="250" placeholder="Send a message to Flask & MySQL..." autocomplete="off" required>
+                        <span class="char-counter" id="charCount">0/250</span>
+                    </div>
+                    <input type="submit" value="Send">
+                </form>
+            </div>
+        </section>
 
-        <footer>
-            <span class="served-by"><span class="dot"></span>Served by {{ hostname }}</span>
-            <span>arhamjatt2</span>
-        </footer>
+        <!-- Right Panel: Multi-Level Two-Tier Architecture & Live Logs -->
+        <aside class="right-stack">
+            <section class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Two-Tier Architecture Flow</div>
+                    <span class="eyebrow">LIVE PIPELINE</span>
+                </div>
+
+                <div class="arch-body">
+                    <p class="subtitle">Send a message. It travels through Flask and is stored in MySQL.</p>
+
+                    <div class="pipeline">
+                        <div class="tier-node" id="node-browser">
+                            <div class="tier-left">
+                                <div class="tier-num">01</div>
+                                <div>
+                                    <div class="tier-name">BROWSER (Presentation Tier)</div>
+                                    <div class="tier-desc">HTML5 / CSS3 / Async Fetch API</div>
+                                </div>
+                            </div>
+                            <span class="tier-tag">CLIENT</span>
+                        </div>
+
+                        <div class="connector">↓ HTTP POST /submit</div>
+
+                        <div class="tier-node" id="node-flask">
+                            <div class="tier-left">
+                                <div class="tier-num">02</div>
+                                <div>
+                                    <div class="tier-name">FLASK (Application Tier)</div>
+                                    <div class="tier-desc">Python Backend & Container Runtime</div>
+                                </div>
+                            </div>
+                            <span class="tier-tag">ACTIVE</span>
+                        </div>
+
+                        <div class="connector">↓ SQL INSERT / COMMIT</div>
+
+                        <div class="tier-node" id="node-db">
+                            <div class="tier-left">
+                                <div class="tier-num">03</div>
+                                <div>
+                                    <div class="tier-name">TWO-TIER (MySQL Database)</div>
+                                    <div class="tier-desc">Docker Bridge Network & Persistent Volume</div>
+                                </div>
+                            </div>
+                            <span class="tier-tag">CONNECTED</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Container Telemetry & Activity Log</div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-label">Last API Latency</div>
+                        <div class="metric-val" id="latencyVal">-- ms</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Session Uptime</div>
+                        <div class="metric-val" id="uptimeVal">00:00:00</div>
+                    </div>
+                </div>
+
+                <div class="terminal-log" id="terminalLog">
+                    <div class="log-line"><span class="time">[INIT]</span>Connected to container host: {{ hostname }}</div>
+                    <div class="log-line"><span class="time">[DB]</span>Loaded {{ messages|length }} existing record(s) from MySQL.</div>
+                </div>
+            </section>
+        </aside>
     </div>
+
+    <!-- Bottom Footer -->
+    <footer>
+        <span class="served-by"><span class="dot"></span>Served by {{ hostname }}</span>
+        <span>1ST PROJECT BY ARHAM IRFAN {DEVOPS} &bull; <strong>arhamjatt2</strong></span>
+    </footer>
 
     <script>
         const form = document.getElementById("messageForm");
@@ -302,11 +741,109 @@
         const empty = document.getElementById("empty");
         const count = document.getElementById("count");
         const button = form.querySelector("input[type='submit']");
+        const charCount = document.getElementById("charCount");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const sortBtn = document.getElementById("sortBtn");
+        const themeToggle = document.getElementById("themeToggle");
+        const latencyVal = document.getElementById("latencyVal");
+        const uptimeVal = document.getElementById("uptimeVal");
+        const terminalLog = document.getElementById("terminalLog");
 
+        const nodeBrowser = document.getElementById("node-browser");
+        const nodeFlask = document.getElementById("node-flask");
+        const nodeDb = document.getElementById("node-db");
+
+        let isNewestFirst = false;
+
+        // Scroll to latest message initially
         list.scrollTop = list.scrollHeight;
 
+        // Helper: Append line to live DevOps log
+        function addLog(tag, text) {
+            const now = new Date().toLocaleTimeString();
+            const line = document.createElement("div");
+            line.className = "log-line";
+            line.innerHTML = `<span class="time">[${now}]</span><strong>${tag}</strong> ${text}`;
+            terminalLog.appendChild(line);
+            terminalLog.scrollTop = terminalLog.scrollHeight;
+        }
+
+        // Helper: Animate 2-Tier Data Flow
+        function triggerPipelineAnimation() {
+            nodeBrowser.classList.add("active");
+            setTimeout(() => {
+                nodeBrowser.classList.remove("active");
+                nodeFlask.classList.add("active");
+            }, 220);
+            setTimeout(() => {
+                nodeFlask.classList.remove("active");
+                nodeDb.classList.add("active");
+            }, 460);
+            setTimeout(() => {
+                nodeDb.classList.remove("active");
+            }, 850);
+        }
+
+        // Character Counter
+        input.addEventListener("input", () => {
+            charCount.textContent = `${input.value.length}/250`;
+        });
+
+        // Theme Switcher
+        themeToggle.addEventListener("click", () => {
+            const html = document.documentElement;
+            const current = html.getAttribute("data-theme");
+            const next = current === "dark" ? "light" : "dark";
+            html.setAttribute("data-theme", next);
+            addLog("[UI]", `Switched theme to ${next.toUpperCase()} mode.`);
+        });
+
+        // Copy Message Button
+        function copyText(btn) {
+            const text = btn.parentElement.querySelector(".msg-text").textContent;
+            navigator.clipboard.writeText(text);
+            const original = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = original, 1200);
+        }
+
+        // Search / Filter Messages
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase();
+            const cards = list.querySelectorAll(".msg-card");
+            cards.forEach(card => {
+                const text = card.querySelector(".msg-text").textContent.toLowerCase();
+                card.style.display = text.includes(query) ? "flex" : "none";
+            });
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            list.querySelectorAll(".msg-card").forEach(card => card.style.display = "flex");
+        });
+
+        // Sort Order Toggle
+        sortBtn.addEventListener("click", () => {
+            isNewestFirst = !isNewestFirst;
+            sortBtn.textContent = isNewestFirst ? "Sort: Newest First" : "Sort: Oldest First";
+            const cards = Array.from(list.querySelectorAll(".msg-card"));
+            cards.reverse().forEach(card => list.appendChild(card));
+        });
+
+        // Session Uptime Counter
+        let seconds = 0;
+        setInterval(() => {
+            seconds++;
+            const hrs = String(Math.floor(seconds / 3600)).padStart(2, "0");
+            const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+            const secs = String(seconds % 60).padStart(2, "0");
+            uptimeVal.textContent = `${hrs}:${mins}:${secs}`;
+        }, 1000);
+
+        // Form Submission to Flask /submit
         form.addEventListener("submit", async (event) => {
-            event.preventDefault(); // Prevent page reload
+            event.preventDefault();
 
             const message = input.value.trim();
             if (message === "") {
@@ -315,26 +852,66 @@
             }
 
             button.disabled = true;
+            triggerPipelineAnimation();
+            addLog("[POST]", "Sending payload to /submit endpoint...");
+            const startTime = performance.now();
+
             try {
                 const res = await fetch("/submit", {
                     method: "POST",
                     body: new URLSearchParams({ new_message: message }),
                 });
                 const data = await res.json();
+                const elapsed = Math.round(performance.now() - startTime);
+                latencyVal.textContent = `${elapsed} ms`;
+
                 if (data && data.message) {
+                    const totalCards = list.querySelectorAll(".msg-card").length + 1;
+                    const card = document.createElement("div");
+                    card.className = "msg-card";
+                    card.dataset.index = totalCards;
+
+                    const contentDiv = document.createElement("div");
+                    contentDiv.className = "msg-content";
+
                     const p = document.createElement("p");
-                    p.textContent = data.message; // textContent: never parsed as HTML
-                    list.appendChild(p);
-                    list.scrollTop = list.scrollHeight;
+                    p.className = "msg-text";
+                    p.textContent = data.message;
+
+                    const meta = document.createElement("div");
+                    meta.className = "msg-meta";
+                    meta.innerHTML = `<span>ROW #${totalCards}</span><span>TIER: MYSQL PERSISTENT</span>`;
+
+                    const copyBtn = document.createElement("button");
+                    copyBtn.type = "button";
+                    copyBtn.className = "copy-btn";
+                    copyBtn.textContent = "Copy";
+                    copyBtn.onclick = function () { copyText(this); };
+
+                    contentDiv.appendChild(p);
+                    contentDiv.appendChild(meta);
+                    card.appendChild(contentDiv);
+                    card.appendChild(copyBtn);
+
+                    if (isNewestFirst) {
+                        list.prepend(card);
+                    } else {
+                        list.appendChild(card);
+                        list.scrollTop = list.scrollHeight;
+                    }
+
                     empty.hidden = true;
-                    count.textContent = list.children.length;
+                    count.textContent = totalCards;
                     input.value = "";
+                    charCount.textContent = "0/250";
                     input.focus();
+                    addLog("[OK]", `Stored in MySQL (${elapsed}ms).`);
                 } else {
-                    console.error("Unexpected response format:", data);
+                    addLog("[ERR]", "Unexpected response format from Flask.");
                 }
             } catch (err) {
                 console.error("Request failed:", err);
+                addLog("[ERR]", "Connection failed to Flask backend.");
             } finally {
                 button.disabled = false;
             }
