@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
+    <meta name="description" content="1ST PROJECT BY ARHAM IRFAN {DEVOPS} - Two-Tier Flask & MySQL DevOps Engineering Portal by @arhamjat2">
     <title>1ST PROJECT BY ARHAM IRFAN {DEVOPS}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,12 +95,16 @@
         }
 
         /* =========================================================
-           2. RESET & BASE LAYOUT
+           2. RESET & BASE STYLES
            ========================================================= */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -117,7 +122,7 @@
         }
 
         /* =========================================================
-           3. TOP HEADER & NAVIGATION TABS
+           3. TOP HEADER, COMMAND BAR & NAVIGATION TABS
            ========================================================= */
         .topbar {
             background: var(--surface);
@@ -129,14 +134,14 @@
         }
 
         .topbar-main {
-            max-width: 1640px;
+            max-width: 1680px;
             margin: 0 auto;
             padding: 14px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
         .brand-group {
@@ -148,7 +153,7 @@
 
         .eyebrow {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--accent);
             background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -156,10 +161,11 @@
             padding: 4px 10px;
             border-radius: 6px;
             letter-spacing: 0.05em;
+            display: inline-block;
         }
 
         .brand-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
             letter-spacing: -0.01em;
         }
@@ -173,7 +179,7 @@
 
         .handle-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
             background: var(--surface-2);
             padding: 4px 10px;
@@ -193,7 +199,7 @@
             align-items: center;
             gap: 8px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             padding: 6px 12px;
             border-radius: 999px;
             background: var(--surface-2);
@@ -221,7 +227,7 @@
             border-radius: 10px;
             padding: 6px 12px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             cursor: pointer;
             outline: none;
         }
@@ -230,13 +236,12 @@
             border-color: var(--accent);
         }
 
-        /* Navigation Bar */
         .nav-strip {
-            max-width: 1640px;
+            max-width: 1680px;
             margin: 0 auto;
             padding: 0 32px;
             display: flex;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
             border-top: 1px solid var(--border);
             background: var(--surface-2);
@@ -248,9 +253,9 @@
             border-bottom: 3px solid transparent;
             color: var(--muted);
             font-family: 'Inter', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            padding: 12px 18px;
+            padding: 12px 16px;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s;
@@ -272,7 +277,7 @@
 
         .tab-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             padding: 1px 6px;
             border-radius: 999px;
             background: var(--surface-3);
@@ -280,12 +285,12 @@
         }
 
         /* =========================================================
-           4. WORKSPACE & SECTION CONTAINERS
+           4. SHARED COMPONENTS (PANELS, BUTTONS, INPUTS)
            ========================================================= */
         .main-wrapper {
             flex: 1;
             width: 100%;
-            max-width: 1640px;
+            max-width: 1680px;
             margin: 0 auto;
             padding: 24px 32px;
         }
@@ -315,7 +320,7 @@
         }
 
         .panel-header {
-            padding: 18px 24px;
+            padding: 16px 22px;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -325,7 +330,7 @@
         }
 
         .panel-title {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
@@ -339,7 +344,7 @@
             background: var(--accent);
             color: var(--accent-ink);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 2px 9px;
             border-radius: 999px;
@@ -352,10 +357,14 @@
             border-radius: 10px;
             padding: 7px 14px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
 
         .btn:hover {
@@ -374,22 +383,13 @@
             box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
         }
 
-        /* =========================================================
-           5. TAB 1: LIVE TWO-TIER APP (FLASK + MYSQL)
-           ========================================================= */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 24px;
-            align-items: stretch;
+        .btn-danger {
+            border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+            color: var(--danger);
         }
 
-        .toolbar {
-            display: flex;
-            gap: 10px;
-            padding: 12px 24px;
-            background: var(--surface-2);
-            border-bottom: 1px solid var(--border);
+        .btn-danger:hover {
+            background: color-mix(in srgb, var(--danger) 14%, transparent);
         }
 
         .input-field {
@@ -410,12 +410,88 @@
             box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
         }
 
+        .section-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 820px;
+        }
+
+        /* =========================================================
+           5. TAB 1: LIVE TWO-TIER FLASK + MYSQL APP
+           ========================================================= */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .kpi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 12px 22px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
         .messages-container {
             flex: 1;
-            padding: 20px 24px;
+            padding: 20px 22px;
             overflow-y: auto;
-            max-height: 460px;
-            min-height: 360px;
+            max-height: 440px;
+            min-height: 350px;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -452,6 +528,7 @@
             color: var(--muted);
             display: flex;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .empty {
@@ -473,7 +550,7 @@
         }
 
         .composer {
-            padding: 16px 24px;
+            padding: 16px 22px;
             background: var(--surface-2);
             border-top: 1px solid var(--border);
         }
@@ -491,7 +568,7 @@
         }
 
         .input-wrap input {
-            padding-right: 70px;
+            padding-right: 72px;
         }
 
         .char-counter {
@@ -509,17 +586,17 @@
         }
 
         .arch-body {
-            padding: 20px 24px;
+            padding: 18px 22px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .tier-node {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 13px 16px;
+            padding: 12px 15px;
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -552,12 +629,12 @@
             border-radius: 8px;
         }
 
-        .tier-name { font-weight: 700; font-size: 0.9rem; }
-        .tier-desc { font-size: 0.78rem; color: var(--muted); }
+        .tier-name { font-weight: 700; font-size: 0.88rem; }
+        .tier-desc { font-size: 0.76rem; color: var(--muted); }
 
         .tier-tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             padding: 3px 8px;
             border-radius: 6px;
             background: var(--surface);
@@ -568,7 +645,7 @@
         .connector {
             align-self: center;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--muted);
         }
 
@@ -576,18 +653,18 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            padding: 18px 24px 12px;
+            padding: 16px 22px 10px;
         }
 
         .metric-box {
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 12px 16px;
+            padding: 12px 14px;
         }
 
         .metric-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--muted);
@@ -596,20 +673,20 @@
 
         .metric-val {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
         }
 
         .terminal-log {
-            margin: 0 24px 20px;
+            margin: 0 22px 18px;
             background: #05070b;
             color: #a5f3fc;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px 14px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            height: 120px;
+            font-size: 0.74rem;
+            height: 115px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -621,31 +698,6 @@
         /* =========================================================
            6. TAB 2: DEVOPS ROADMAP & SKILL MATRIX
            ========================================================= */
-        .section-hero {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .hero-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .hero-sub {
-            color: var(--muted);
-            font-size: 0.92rem;
-            max-width: 780px;
-        }
-
         .progress-widget {
             background: var(--surface-2);
             border: 1px solid var(--border);
@@ -672,7 +724,7 @@
 
         .roadmap-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 20px;
         }
 
@@ -680,10 +732,10 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             transition: transform 0.2s, border-color 0.2s;
         }
 
@@ -700,7 +752,7 @@
 
         .phase-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 6px;
@@ -708,29 +760,21 @@
             color: var(--accent);
         }
 
-        .roadmap-card h3 {
-            font-size: 1.12rem;
-            font-weight: 700;
-        }
-
-        .roadmap-card p {
-            font-size: 0.86rem;
-            color: var(--muted);
-        }
+        .roadmap-card h3 { font-size: 1.08rem; font-weight: 700; }
+        .roadmap-card p { font-size: 0.84rem; color: var(--muted); }
 
         .checklist {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-top: 4px;
         }
 
         .checklist li {
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             background: var(--surface-2);
             padding: 8px 12px;
             border-radius: 8px;
@@ -741,8 +785,8 @@
         .checklist input[type="checkbox"] {
             accent-color: var(--accent);
             margin-top: 3px;
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             cursor: pointer;
         }
 
@@ -752,26 +796,26 @@
         }
 
         /* =========================================================
-           7. TAB 3: DOCKER MASTERY & BEST PRACTICES
+           7. TAB 3: DOCKER MASTERY & GENERATOR
            ========================================================= */
         .docker-layout {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.15fr 1fr;
             gap: 24px;
         }
 
-        .cmd-list {
-            padding: 20px 24px;
+        .cmd-list, .practice-box {
+            padding: 18px 22px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
         .cmd-item {
             background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 12px 14px;
         }
 
         .cmd-top {
@@ -784,7 +828,7 @@
 
         .cmd-title {
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--accent);
         }
 
@@ -792,7 +836,7 @@
             background: #06080d;
             color: #e2e8f0;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             padding: 10px 12px;
             border-radius: 8px;
             border: 1px solid var(--border);
@@ -802,15 +846,8 @@
 
         .cmd-note {
             margin-top: 6px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--muted);
-        }
-
-        .practice-box {
-            padding: 20px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
         }
 
         .practice-card {
@@ -819,29 +856,29 @@
             border-top: 1px solid var(--border);
             border-right: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
-            padding: 14px 16px;
+            padding: 12px 14px;
             border-radius: 10px;
         }
 
-        .practice-card h4 {
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
+        .practice-card h4 { font-size: 0.92rem; margin-bottom: 4px; }
+        .practice-card p { font-size: 0.82rem; color: var(--muted); }
 
-        .practice-card p {
-            font-size: 0.84rem;
-            color: var(--muted);
+        .gen-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         /* =========================================================
-           8. TAB 4: COURSES & VIDEO ACADEMY HUB
+           8. TAB 4: COURSES & VIDEO HUB
            ========================================================= */
         .course-form-bar {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 20px 24px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .form-grid-4 {
@@ -851,9 +888,16 @@
             margin-top: 12px;
         }
 
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
         .courses-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
             gap: 20px;
         }
 
@@ -873,7 +917,7 @@
         }
 
         .video-thumb {
-            height: 165px;
+            height: 150px;
             background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
             border-bottom: 1px solid var(--border);
             display: flex;
@@ -882,25 +926,23 @@
             justify-content: center;
             padding: 16px;
             text-align: center;
-            position: relative;
         }
 
         .play-circle {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: var(--accent);
             color: var(--accent-ink);
             display: grid;
             place-items: center;
             font-weight: 800;
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+            font-size: 1rem;
+            margin-bottom: 8px;
         }
 
         .course-body {
-            padding: 18px 20px;
+            padding: 18px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -915,32 +957,24 @@
             text-transform: uppercase;
         }
 
-        .course-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin: 4px 0 6px;
-        }
-
-        .course-desc {
-            font-size: 0.84rem;
-            color: var(--muted);
-        }
+        .course-title { font-size: 1.02rem; font-weight: 700; margin: 4px 0 6px; }
+        .course-desc { font-size: 0.82rem; color: var(--muted); }
 
         /* =========================================================
-           9. TAB 5: MEDIA, SCREENSHOTS & FILE UPLOAD GALLERY
+           9. TAB 5: UPLOAD PICTURES & MEDIA GALLERY
            ========================================================= */
         .upload-zone {
             background: var(--surface);
             border: 2px dashed var(--accent);
             border-radius: 18px;
-            padding: 32px 24px;
+            padding: 28px 24px;
             text-align: center;
             margin-bottom: 24px;
             transition: background 0.2s;
         }
 
-        .upload-zone:hover {
-            background: var(--surface-2);
+        .upload-zone.dragover {
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
         }
 
         .upload-controls {
@@ -969,7 +1003,7 @@
 
         .media-preview {
             width: 100%;
-            height: 200px;
+            height: 195px;
             object-fit: cover;
             background: var(--surface-2);
             border-bottom: 1px solid var(--border);
@@ -977,12 +1011,13 @@
             align-items: center;
             justify-content: center;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
+            cursor: pointer;
         }
 
         .media-info {
-            padding: 14px 18px;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -991,7 +1026,7 @@
 
         .media-name {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -999,18 +1034,145 @@
 
         .media-size {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--muted);
         }
 
         /* =========================================================
-           10. FOOTER & RESPONSIVE RULES
+           10. TAB 6: DEVOPS NOTES, FAQ & CONTACT HUB
+           ========================================================= */
+        .notes-faq-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-a {
+            display: none;
+            padding: 0 16px 14px;
+            font-size: 0.84rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        /* =========================================================
+           11. MODALS, LIGHTBOX & TOAST NOTIFICATIONS
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 640px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: pop 0.2s ease-out;
+        }
+
+        .cmd-palette-list {
+            max-height: 340px;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cmd-option {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+        }
+
+        .cmd-option:hover {
+            border-color: var(--accent);
+            background: var(--surface-3);
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 200;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-left: 4px solid var(--accent);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            animation: pop 0.2s ease-out;
+        }
+
+        /* =========================================================
+           12. FOOTER & RESPONSIVE RULES
            ========================================================= */
         footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
             padding: 16px 32px;
             background: var(--surface);
@@ -1020,6 +1182,27 @@
             margin-top: auto;
         }
 
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a, .footer-links button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover, .footer-links button:hover {
+            color: var(--accent);
+        }
+
         .served-by {
             font-family: 'JetBrains Mono', monospace;
             display: inline-flex;
@@ -1027,11 +1210,14 @@
             gap: 8px;
         }
 
-        @media (max-width: 1100px) {
-            .dashboard-grid, .docker-layout {
+        @media (max-width: 1150px) {
+            .dashboard-grid, .docker-layout, .notes-faq-grid {
                 grid-template-columns: 1fr;
             }
-            .form-grid-4 {
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid-4, .gen-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -1044,7 +1230,7 @@
             .composer form {
                 flex-direction: column;
             }
-            .metrics-grid {
+            .stats-strip, .metrics-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -1053,7 +1239,7 @@
 
 <body>
     <!-- =========================================================
-         TOP HEADER & MULTI-MODULE NAVIGATION
+         TOP HEADER, COMMAND PALETTE TRIGGER & NAVIGATION TABS
          ========================================================= -->
     <header class="topbar">
         <div class="topbar-main">
@@ -1064,6 +1250,11 @@
             </div>
 
             <div class="top-controls">
+                <button type="button" class="btn" id="openCmdPalette" title="Quick Command Palette">
+                    <span>⌘ Command Menu</span>
+                    <span class="tab-badge">Ctrl+K</span>
+                </button>
+
                 <div class="status-pill">
                     <span class="dot"></span>
                     <span>Host: <strong>{{ hostname }}</strong></span>
@@ -1088,8 +1279,8 @@
                 <span class="tab-badge">8 Phases</span>
             </button>
             <button class="nav-tab" data-target="tab-docker">
-                <span>Docker Mastery & Commands</span>
-                <span class="tab-badge">Guide</span>
+                <span>Docker Mastery & Builder</span>
+                <span class="tab-badge">CLI + IaC</span>
             </button>
             <button class="nav-tab" data-target="tab-courses">
                 <span>Courses & Video Hub</span>
@@ -1098,6 +1289,10 @@
             <button class="nav-tab" data-target="tab-media">
                 <span>Upload Pictures & Media</span>
                 <span class="tab-badge" id="navMediaCount">2</span>
+            </button>
+            <button class="nav-tab" data-target="tab-notes">
+                <span>Notes, FAQ & Contact</span>
+                <span class="tab-badge">Hub</span>
             </button>
         </nav>
     </header>
@@ -1111,6 +1306,26 @@
              TAB 1: LIVE TWO-TIER FLASK + MYSQL APPLICATION
              ===================================================== -->
         <section id="tab-app" class="tab-view active">
+            <!-- Top KPI Strip -->
+            <div class="stats-strip">
+                <div class="kpi-card">
+                    <span class="kpi-label">Stored DB Messages</span>
+                    <span class="kpi-value" id="kpiMsgCount">{{ messages|length }}</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Architecture Stack</span>
+                    <span class="kpi-value" style="font-size: 1.05rem; color: var(--ok);">Flask + MySQL + Docker</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Active Container Host</span>
+                    <span class="kpi-value" style="font-size: 1.05rem; color: var(--info);">{{ hostname }}</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Maintainer</span>
+                    <span class="kpi-value" style="font-size: 1.05rem;">@arhamjat2</span>
+                </div>
+            </div>
+
             <div class="dashboard-grid">
                 <!-- Left Panel: Two-Tier Message Feed & Composer -->
                 <div class="panel">
@@ -1119,7 +1334,10 @@
                             <span>Database Message Feed (MySQL Persistent)</span>
                             <span class="count-badge" id="count">{{ messages|length }}</span>
                         </div>
-                        <button type="button" class="btn" id="sortBtn">Sort: Oldest First</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="btn" id="sortBtn">Sort: Oldest First</button>
+                            <button type="button" class="btn" id="exportJsonBtn">Export JSON</button>
+                        </div>
                     </div>
 
                     <div class="toolbar">
@@ -1166,7 +1384,7 @@
                         </div>
 
                         <div class="arch-body">
-                            <p style="font-size: 0.88rem; color: var(--muted);">
+                            <p style="font-size: 0.86rem; color: var(--muted);">
                                 Send a message. It travels through Flask and is stored in MySQL over a custom Docker bridge network.
                             </p>
 
@@ -1212,6 +1430,7 @@
                     <div class="panel">
                         <div class="panel-header">
                             <div class="panel-title">Container Telemetry & Activity Log</div>
+                            <button type="button" class="btn" id="clearLogsBtn">Clear Log</button>
                         </div>
 
                         <div class="metrics-grid">
@@ -1257,7 +1476,6 @@
             </div>
 
             <div class="roadmap-grid" id="roadmapGrid">
-                <!-- Phase 1 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 01</span>
@@ -1273,7 +1491,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 2 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 02</span>
@@ -1289,7 +1506,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 3 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 03</span>
@@ -1305,7 +1521,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 4 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 04</span>
@@ -1321,7 +1536,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 5 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 05</span>
@@ -1337,7 +1551,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 6 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 06</span>
@@ -1353,7 +1566,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 7 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 07</span>
@@ -1369,7 +1581,6 @@
                     </ul>
                 </div>
 
-                <!-- Phase 8 -->
                 <div class="roadmap-card">
                     <div class="phase-header">
                         <span class="phase-badge">PHASE 08</span>
@@ -1388,21 +1599,55 @@
         </section>
 
         <!-- =====================================================
-             TAB 3: DOCKER MASTERY, COMMANDS & BEST PRACTICES
+             TAB 3: DOCKER MASTERY, COMMANDS & LIVE GENERATOR
              ===================================================== -->
         <section id="tab-docker" class="tab-view">
             <div class="section-hero">
                 <div>
-                    <h2 class="hero-title">Docker Mastery: Essential Commands & Production Rules</h2>
+                    <h2 class="hero-title">Docker Mastery: Essential Commands, Generator & Rules</h2>
                     <p class="hero-sub">
-                        Everything you need to build, network, persist, debug, and optimize Docker containers in real-world DevOps environments.
+                        Essential Docker CLI commands, production best practices, and an interactive Dockerfile & Compose generator.
                     </p>
                 </div>
                 <span class="eyebrow">DOCKER ENGINE & COMPOSE</span>
             </div>
 
+            <!-- Interactive Dockerfile & Docker Compose Generator -->
+            <div class="panel" style="margin-bottom: 24px;">
+                <div class="panel-header">
+                    <div class="panel-title">Interactive Dockerfile & docker-compose.yml Generator</div>
+                    <button type="button" class="btn btn-primary" id="generateDockerBtn">Generate Configs</button>
+                </div>
+                <div style="padding: 18px 22px;">
+                    <div class="gen-grid">
+                        <div>
+                            <label class="kpi-label" style="display: block; margin-bottom: 6px;">Service / App Name</label>
+                            <input type="text" id="genAppName" class="input-field" value="arham-flask-web">
+                        </div>
+                        <div>
+                            <label class="kpi-label" style="display: block; margin-bottom: 6px;">Base Image</label>
+                            <select id="genBaseImage" class="input-field">
+                                <option value="python:3.13-slim">python:3.13-slim (Flask / Python)</option>
+                                <option value="node:18-slim">node:18-slim (Node / Next.js)</option>
+                                <option value="nginx:alpine">nginx:alpine (Static / Reverse Proxy)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="kpi-label" style="display: block; margin-bottom: 6px;">Container Port</label>
+                            <input type="number" id="genPort" class="input-field" value="5000">
+                        </div>
+                    </div>
+                    <div class="code-block" id="generatedOutput">FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]</div>
+                </div>
+            </div>
+
             <div class="docker-layout">
-                <!-- Left: Essential Docker CLI Cheatsheet -->
                 <div class="panel">
                     <div class="panel-header">
                         <div class="panel-title">Essential Docker CLI Commands</div>
@@ -1416,7 +1661,7 @@
                                 <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
                             <div class="code-block">docker build --no-cache -t arham-flask-app:v1 .</div>
-                            <div class="cmd-note">Builds an image from the Dockerfile in the current directory without reusing stale cache layers.</div>
+                            <div class="cmd-note">Builds an image from the Dockerfile without reusing stale cache layers.</div>
                         </div>
 
                         <div class="cmd-item">
@@ -1425,7 +1670,7 @@
                                 <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
                             <div class="code-block">docker network create twotier</div>
-                            <div class="cmd-note">Allows containers (like Flask & MySQL) to communicate directly using container names as hostnames.</div>
+                            <div class="cmd-note">Allows containers (Flask & MySQL) to communicate directly by container name.</div>
                         </div>
 
                         <div class="cmd-item">
@@ -1434,17 +1679,17 @@
                                 <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
                             <div class="code-block">docker run -d --name mysql1 --network=twotier -v mysql_vol:/var/lib/mysql -e MYSQL_DATABASE=mydb -e MYSQL_ROOT_PASSWORD=admin -p 3306:3306 mysql:8.0</div>
-                            <div class="cmd-note">Runs MySQL 8.0 in detached mode with named volume persistence so data survives container deletion.</div>
+                            <div class="cmd-note">Persists MySQL data in a named volume across container restarts/deletions.</div>
                         </div>
 
                         <div class="cmd-item">
                             <div class="cmd-top">
-                                <span class="cmd-title">4. Inspect Container Logs & Live Shell</span>
+                                <span class="cmd-title">4. Inspect Logs & Open Interactive Shell</span>
                                 <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
                             </div>
                             <div class="code-block">docker logs -f &lt;container_name&gt;
 docker exec -it &lt;container_name&gt; /bin/bash</div>
-                            <div class="cmd-note">Follow real-time stdout/stderr logs or open an interactive terminal inside a running container.</div>
+                            <div class="cmd-note">Stream container logs or enter a live shell to inspect files and environment variables.</div>
                         </div>
 
                         <div class="cmd-item">
@@ -1455,22 +1700,11 @@ docker exec -it &lt;container_name&gt; /bin/bash</div>
                             <div class="code-block">docker compose up -d --build
 docker compose ps
 docker compose down</div>
-                            <div class="cmd-note">Builds images, creates networks/volumes, and starts all multi-tier services in a single command.</div>
-                        </div>
-
-                        <div class="cmd-item">
-                            <div class="cmd-top">
-                                <span class="cmd-title">6. System Cleanup & Disk Reclamation</span>
-                                <button type="button" class="btn" onclick="copyCode(this)">Copy</button>
-                            </div>
-                            <div class="code-block">docker system prune -f
-docker network prune -f</div>
-                            <div class="cmd-note">Removes stopped containers, dangling images, and unused networks to free up disk space.</div>
+                            <div class="cmd-note">Builds images, creates networks/volumes, and runs multi-tier services cleanly.</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Production Best Practices -->
                 <div class="panel">
                     <div class="panel-header">
                         <div class="panel-title">What You MUST Do in Docker (Best Practices)</div>
@@ -1479,32 +1713,27 @@ docker network prune -f</div>
                     <div class="practice-box">
                         <div class="practice-card">
                             <h4>1. Always Use a .dockerignore File</h4>
-                            <p>Never send <code>mysql_data/</code>, <code>.git</code>, <code>node_modules</code>, or <code>.env</code> secrets to the Docker build context. It prevents permission denied errors and keeps builds fast.</p>
+                            <p>Exclude <code>mysql_data/</code>, <code>.git</code>, <code>__pycache__</code>, and <code>.env</code> so Docker doesn't hit permission errors or bloat build context.</p>
                         </div>
 
                         <div class="practice-card">
-                            <h4>2. Choose the Right Base Image (Slim vs Distroless)</h4>
-                            <p>Use <code>node:18-slim</code> or <code>python:3.13-slim</code> when your app needs shell/npm utilities. Use <code>Distroless</code> only when running a standalone compiled binary or single JS server file.</p>
+                            <h4>2. Choose Slim vs Distroless Wisely</h4>
+                            <p>Use <code>python:3.13-slim</code> or <code>node:18-slim</code> when shell/npm/pip utilities are needed; use Distroless only for self-contained outputs.</p>
                         </div>
 
                         <div class="practice-card">
-                            <h4>3. Leverage Multi-Stage Builds</h4>
-                            <p>Compile code and install build dependencies in Stage 1 (<code>AS builder</code>), then copy only the production artifacts into Stage 2 to reduce image size by up to 80%.</p>
+                            <h4>3. Use Multi-Stage Builds</h4>
+                            <p>Separate build tools from runtime images to shrink final image size and reduce attack surface.</p>
                         </div>
 
                         <div class="practice-card">
-                            <h4>4. Bind Web Servers to 0.0.0.0</h4>
-                            <p>Inside a container, binding to <code>127.0.0.1</code> (localhost) blocks external traffic. Always configure Flask/Node apps to listen on <code>0.0.0.0</code> so port mapping (<code>-p 5000:5000</code>) works.</p>
+                            <h4>4. Bind Servers to 0.0.0.0</h4>
+                            <p>Binding only to <code>127.0.0.1</code> blocks traffic from outside the container. Always bind to <code>0.0.0.0</code> for port mapping.</p>
                         </div>
 
                         <div class="practice-card">
-                            <h4>5. Use Named Volumes for Databases</h4>
-                            <p>Instead of raw host folders that cause Linux root permission conflicts with MySQL's <code>#innodb_redo</code> files, prefer Docker-managed named volumes (<code>-v db_data:/var/lib/mysql</code>).</p>
-                        </div>
-
-                        <div class="practice-card">
-                            <h4>6. Optimize Layer Caching</h4>
-                            <p>Copy <code>requirements.txt</code> or <code>package.json</code> and run install <strong>before</strong> copying your source code (<code>COPY . .</code>) so dependencies aren't re-downloaded on every minor code edit.</p>
+                            <h4>5. Prefer Named Volumes for Databases</h4>
+                            <p>Named Docker volumes avoid Linux host permission mismatches with MySQL <code>#innodb_redo</code> directories.</p>
                         </div>
                     </div>
                 </div>
@@ -1519,7 +1748,7 @@ docker network prune -f</div>
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                     <div>
                         <h2 style="font-size: 1.25rem; font-weight: 800;">DevOps Courses & Video Library</h2>
-                        <p style="font-size: 0.85rem; color: var(--muted);">Curated engineering playlists + Add your own custom courses or YouTube tutorial links below.</p>
+                        <p style="font-size: 0.85rem; color: var(--muted);">Filter curated engineering tracks or add your own custom courses & video URLs.</p>
                     </div>
                     <span class="eyebrow">LEARNING PORTAL</span>
                 </div>
@@ -1538,9 +1767,17 @@ docker network prune -f</div>
                 </form>
             </div>
 
+            <div class="filter-pills" id="courseFilters">
+                <button type="button" class="btn btn-primary" data-cat="ALL">All Tracks</button>
+                <button type="button" class="btn" data-cat="Docker & Containers">Docker & Containers</button>
+                <button type="button" class="btn" data-cat="AWS Cloud">AWS Cloud</button>
+                <button type="button" class="btn" data-cat="Kubernetes">Kubernetes</button>
+                <button type="button" class="btn" data-cat="Terraform & IaC">Terraform & IaC</button>
+                <button type="button" class="btn" data-cat="CI/CD & Linux">CI/CD & Linux</button>
+            </div>
+
             <div class="courses-grid" id="coursesGrid">
-                <!-- Pre-loaded Engineering Courses -->
-                <div class="course-card">
+                <div class="course-card" data-category="Docker & Containers">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">DOCKER MASTERCLASS</span>
@@ -1551,11 +1788,11 @@ docker network prune -f</div>
                             <h3 class="course-title">Docker & Docker Compose Zero to Hero</h3>
                             <p class="course-desc">Complete guide to Dockerfiles, multi-stage builds, custom bridge networks, volumes, and 2-tier deployments.</p>
                         </div>
-                        <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="course-card">
+                <div class="course-card" data-category="AWS Cloud">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">AWS CLOUD</span>
@@ -1566,11 +1803,11 @@ docker network prune -f</div>
                             <h3 class="course-title">AWS Solutions Architect & Cloud DevOps</h3>
                             <p class="course-desc">Hands-on labs covering EC2, VPC networking, IAM security, S3, RDS, ECS Fargate, and Auto Scaling.</p>
                         </div>
-                        <a href="https://aws.amazon.com/training/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://aws.amazon.com/training/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="course-card">
+                <div class="course-card" data-category="Kubernetes">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">KUBERNETES</span>
@@ -1581,11 +1818,11 @@ docker network prune -f</div>
                             <h3 class="course-title">Kubernetes Production Administration (CKA)</h3>
                             <p class="course-desc">Master Pods, Deployments, Services, Ingress Controllers, Helm Charts, and EKS cluster management.</p>
                         </div>
-                        <a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="course-card">
+                <div class="course-card" data-category="Terraform & IaC">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">TERRAFORM IAC</span>
@@ -1596,11 +1833,11 @@ docker network prune -f</div>
                             <h3 class="course-title">Infrastructure as Code with Terraform</h3>
                             <p class="course-desc">Automate AWS infrastructure provisioning using reusable modules, workspaces, and S3 remote state locking.</p>
                         </div>
-                        <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="course-card">
+                <div class="course-card" data-category="CI/CD & Linux">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">CI/CD PIPELINES</span>
@@ -1611,11 +1848,11 @@ docker network prune -f</div>
                             <h3 class="course-title">GitHub Actions & Jenkins Automated CI/CD</h3>
                             <p class="course-desc">Build automated test, Docker image build, Trivy security scan, and cloud deployment pipelines.</p>
                         </div>
-                        <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
 
-                <div class="course-card">
+                <div class="course-card" data-category="CI/CD & Linux">
                     <div class="video-thumb">
                         <div class="play-circle">▶</div>
                         <span class="eyebrow">LINUX & BASH</span>
@@ -1626,7 +1863,7 @@ docker network prune -f</div>
                             <h3 class="course-title">Linux Server Administration for Interviews</h3>
                             <p class="course-desc">Essential Linux troubleshooting, systemd services, networking diagnostics, and shell scripting for DevOps roles.</p>
                         </div>
-                        <a href="https://linuxjourney.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                        <a href="https://linuxjourney.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                     </div>
                 </div>
             </div>
@@ -1639,12 +1876,12 @@ docker network prune -f</div>
             <div class="upload-zone" id="dropZone">
                 <span class="eyebrow">MEDIA & ARCHITECTURE GALLERY</span>
                 <h2 style="font-size: 1.4rem; font-weight: 800; margin-top: 10px;">Upload Project Pictures, Screenshots & Diagrams</h2>
-                <p style="color: var(--muted); font-size: 0.9rem; max-width: 620px; margin: 6px auto 0;">
-                    Select any image (PNG, JPG, WEBP, SVG) or project file from your laptop to preview and showcase it in your DevOps portfolio gallery.
+                <p style="color: var(--muted); font-size: 0.9rem; max-width: 660px; margin: 6px auto 0;">
+                    Drag & drop or select images (PNG, JPG, WEBP, SVG) or project files from your laptop. Click any uploaded picture to open full-screen preview.
                 </p>
 
                 <div class="upload-controls">
-                    <input type="file" id="mediaFileInput" accept="image/*,.pdf,.txt,.yml,.yaml" multiple hidden>
+                    <input type="file" id="mediaFileInput" accept="image/*,.pdf,.txt,.yml,.yaml,.json" multiple hidden>
                     <button type="button" class="btn btn-primary" style="padding: 11px 22px; font-size: 0.9rem;" onclick="document.getElementById('mediaFileInput').click()">
                         + Choose Pictures / Files to Upload
                     </button>
@@ -1652,7 +1889,6 @@ docker network prune -f</div>
             </div>
 
             <div class="gallery-grid" id="mediaGallery">
-                <!-- Default Architecture Diagram Cards -->
                 <div class="media-card">
                     <div class="media-preview" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #38bdf8; flex-direction: column; gap: 6px;">
                         <strong>[ARCHITECTURE DIAGRAM]</strong>
@@ -1683,6 +1919,83 @@ docker network prune -f</div>
             </div>
         </section>
 
+        <!-- =====================================================
+             TAB 6: DEVOPS SCRATCHPAD NOTES, FAQ & CONTACT
+             ===================================================== -->
+        <section id="tab-notes" class="tab-view">
+            <div class="notes-faq-grid">
+                <!-- Left: Persistent DevOps Scratchpad -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Engineering Scratchpad & Quick Notes</div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+                            <button type="button" class="btn" id="downloadNoteBtn">Download .TXT</button>
+                        </div>
+                    </div>
+                    <div style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;">
+                        <textarea id="scratchpadArea" class="input-field" rows="12" style="font-family: 'JetBrains Mono', monospace; font-size: 0.84rem;" placeholder="Write your DevOps commands, interview notes, IP addresses, or deployment checklists here..."></textarea>
+                        <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted);">
+                            <span id="noteStatus">Saved locally in browser</span>
+                            <span>1ST PROJECT BY ARHAM IRFAN {DEVOPS}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: FAQ Accordion + Direct Contact Card -->
+                <div class="right-stack">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Frequently Asked Questions (DevOps FAQ)</div>
+                        </div>
+                        <div style="padding: 16px 22px;">
+                            <div class="faq-item open">
+                                <button type="button" class="faq-q">
+                                    <span>How does the 2-Tier Flask + MySQL app persist data?</span>
+                                    <span>+</span>
+                                </button>
+                                <div class="faq-a">
+                                    Messages submitted through <code>/submit</code> are written by Flask into MySQL, which stores database files on a persistent Docker volume over a custom bridge network.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-q">
+                                    <span>Why do we add .dockerignore for database folders?</span>
+                                    <span>+</span>
+                                </button>
+                                <div class="faq-a">
+                                    Ignoring <code>mysql_data/</code> prevents permission denied errors during image build and keeps runtime database data separate from container images.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-q">
+                                    <span>How can I quickly switch themes or jump across sections?</span>
+                                    <span>+</span>
+                                </button>
+                                <div class="faq-a">
+                                    Use the top theme dropdown for 4 color themes, or press <strong>Ctrl + K</strong> to open the Command Menu and jump anywhere instantly.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Connect & Feedback (@arhamjat2)</div>
+                        </div>
+                        <form id="contactForm" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;">
+                            <input type="text" id="contactName" class="input-field" placeholder="Your Name" required>
+                            <input type="email" id="contactEmail" class="input-field" placeholder="Your Email (optional)">
+                            <textarea id="contactMsg" class="input-field" rows="3" placeholder="Leave feedback or a collaboration note for Arham Irfan..." required></textarea>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 18px;">Send Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- =========================================================
@@ -1691,26 +2004,99 @@ docker network prune -f</div>
     <footer>
         <span class="served-by"><span class="dot"></span>Served by {{ hostname }}</span>
         <span>1ST PROJECT BY ARHAM IRFAN {DEVOPS} &bull; <strong>arhamjatt2</strong></span>
+        <div class="footer-links">
+            <button type="button" onclick="switchTab('tab-app')">Two-Tier App</button>
+            <button type="button" onclick="switchTab('tab-roadmap')">Roadmap</button>
+            <button type="button" onclick="switchTab('tab-docker')">Docker</button>
+            <button type="button" onclick="switchTab('tab-courses')">Courses</button>
+            <button type="button" onclick="switchTab('tab-media')">Media</button>
+            <button type="button" onclick="switchTab('tab-notes')">Notes & FAQ</button>
+        </div>
     </footer>
 
     <!-- =========================================================
-         INTERACTIVE JAVASCRIPT ENGINE
+         COMMAND PALETTE MODAL (CTRL + K)
+         ========================================================= -->
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-box">
+            <div class="panel-header">
+                <div class="panel-title">Command Palette</div>
+                <button type="button" class="btn" id="closeCmdModal">ESC</button>
+            </div>
+            <div style="padding: 12px; border-bottom: 1px solid var(--border);">
+                <input type="text" id="cmdSearchInput" class="input-field" placeholder="Type a section or theme (e.g. docker, roadmap, matrix, light)...">
+            </div>
+            <div class="cmd-palette-list" id="cmdOptionsList">
+                <button type="button" class="cmd-option" onclick="switchTab('tab-app'); closeCmdPalette();"><span>Go to Live Two-Tier App (Flask + MySQL)</span><span class="eyebrow">TAB 1</span></button>
+                <button type="button" class="cmd-option" onclick="switchTab('tab-roadmap'); closeCmdPalette();"><span>Go to DevOps & Cloud Roadmap</span><span class="eyebrow">TAB 2</span></button>
+                <button type="button" class="cmd-option" onclick="switchTab('tab-docker'); closeCmdPalette();"><span>Go to Docker Mastery & Config Generator</span><span class="eyebrow">TAB 3</span></button>
+                <button type="button" class="cmd-option" onclick="switchTab('tab-courses'); closeCmdPalette();"><span>Go to Courses & Video Hub</span><span class="eyebrow">TAB 4</span></button>
+                <button type="button" class="cmd-option" onclick="switchTab('tab-media'); closeCmdPalette();"><span>Go to Upload Pictures & Media Gallery</span><span class="eyebrow">TAB 5</span></button>
+                <button type="button" class="cmd-option" onclick="switchTab('tab-notes'); closeCmdPalette();"><span>Go to Scratchpad Notes, FAQ & Contact</span><span class="eyebrow">TAB 6</span></button>
+                <button type="button" class="cmd-option" onclick="setTheme('dark'); closeCmdPalette();"><span>Switch Theme: Cyber Dark</span><span class="eyebrow">THEME</span></button>
+                <button type="button" class="cmd-option" onclick="setTheme('light'); closeCmdPalette();"><span>Switch Theme: Cloud Light</span><span class="eyebrow">THEME</span></button>
+                <button type="button" class="cmd-option" onclick="setTheme('navy'); closeCmdPalette();"><span>Switch Theme: AWS Navy</span><span class="eyebrow">THEME</span></button>
+                <button type="button" class="cmd-option" onclick="setTheme('matrix'); closeCmdPalette();"><span>Switch Theme: Matrix Green</span><span class="eyebrow">THEME</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         IMAGE LIGHTBOX MODAL
+         ========================================================= -->
+    <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+        <div class="modal-box" style="max-width: 820px;">
+            <div class="panel-header">
+                <div class="panel-title" id="lightboxTitle">Image Preview</div>
+                <button type="button" class="btn" id="closeLightbox">Close</button>
+            </div>
+            <div style="padding: 18px; text-align: center; background: var(--surface-2);">
+                <img id="lightboxImg" src="" alt="Preview" style="max-width: 100%; max-height: 70vh; border-radius: 10px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+         ========================================================= -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- =========================================================
+         COMPLETE INTERACTIVE JAVASCRIPT ENGINE
          ========================================================= -->
     <script>
         /* ---------------------------------------------------------
-           1. THEME SWITCHER (PERSISTENT IN LOCALSTORAGE)
+           0. TOAST NOTIFICATION HELPER
+           --------------------------------------------------------- */
+        function showToast(msg) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "toast";
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(8px)";
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+
+        /* ---------------------------------------------------------
+           1. THEME SWITCHER (PERSISTENT)
            --------------------------------------------------------- */
         const themeSelector = document.getElementById("themeSelector");
-        const savedTheme = localStorage.getItem("arham_devops_theme") || "dark";
-        document.documentElement.setAttribute("data-theme", savedTheme);
-        themeSelector.value = savedTheme;
+        function setTheme(themeName) {
+            document.documentElement.setAttribute("data-theme", themeName);
+            themeSelector.value = themeName;
+            localStorage.setItem("arham_devops_theme", themeName);
+            addLog("[THEME]", `Switched interface theme to ${themeName.toUpperCase()}.`);
+            showToast(`Theme changed to ${themeName.toUpperCase()}`);
+        }
 
-        themeSelector.addEventListener("change", (e) => {
-            const selected = e.target.value;
-            document.documentElement.setAttribute("data-theme", selected);
-            localStorage.setItem("arham_devops_theme", selected);
-            addLog("[THEME]", `Switched interface theme to ${selected.toUpperCase()}.`);
-        });
+        const savedTheme = localStorage.getItem("arham_devops_theme") || "dark";
+        setTheme(savedTheme);
+
+        themeSelector.addEventListener("change", (e) => setTheme(e.target.value));
 
         /* ---------------------------------------------------------
            2. NAVIGATION TABS CONTROLLER
@@ -1718,19 +2104,63 @@ docker network prune -f</div>
         const navTabs = document.querySelectorAll(".nav-tab");
         const tabViews = document.querySelectorAll(".tab-view");
 
-        navTabs.forEach(tab => {
-            tab.addEventListener("click", () => {
-                navTabs.forEach(t => t.classList.remove("active"));
-                tabViews.forEach(v => v.classList.remove("active"));
+        function switchTab(targetId) {
+            navTabs.forEach(t => t.classList.toggle("active", t.getAttribute("data-target") === targetId));
+            tabViews.forEach(v => v.classList.toggle("active", v.id === targetId));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
-                tab.classList.add("active");
-                const targetId = tab.getAttribute("data-target");
-                document.getElementById(targetId).classList.add("active");
-            });
+        navTabs.forEach(tab => {
+            tab.addEventListener("click", () => switchTab(tab.getAttribute("data-target")));
         });
 
         /* ---------------------------------------------------------
-           3. LIVE TWO-TIER APP (FLASK + MYSQL)
+           3. COMMAND PALETTE (CTRL + K)
+           --------------------------------------------------------- */
+        const cmdModal = document.getElementById("cmdModal");
+        const openCmdPaletteBtn = document.getElementById("openCmdPalette");
+        const closeCmdModalBtn = document.getElementById("closeCmdModal");
+        const cmdSearchInput = document.getElementById("cmdSearchInput");
+
+        function openCmdPalette() {
+            cmdModal.classList.add("open");
+            cmdSearchInput.value = "";
+            filterCmdOptions("");
+            setTimeout(() => cmdSearchInput.focus(), 50);
+        }
+
+        function closeCmdPalette() {
+            cmdModal.classList.remove("open");
+        }
+
+        function filterCmdOptions(q) {
+            const query = q.toLowerCase();
+            document.querySelectorAll("#cmdOptionsList .cmd-option").forEach(btn => {
+                btn.style.display = btn.textContent.toLowerCase().includes(query) ? "flex" : "none";
+            });
+        }
+
+        openCmdPaletteBtn.addEventListener("click", openCmdPalette);
+        closeCmdModalBtn.addEventListener("click", closeCmdPalette);
+        cmdSearchInput.addEventListener("input", (e) => filterCmdOptions(e.target.value));
+
+        cmdModal.addEventListener("click", (e) => {
+            if (e.target === cmdModal) closeCmdPalette();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                cmdModal.classList.contains("open") ? closeCmdPalette() : openCmdPalette();
+            }
+            if (e.key === "Escape") {
+                closeCmdPalette();
+                document.getElementById("lightboxModal").classList.remove("open");
+            }
+        });
+
+        /* ---------------------------------------------------------
+           4. LIVE TWO-TIER APP (FLASK + MYSQL)
            --------------------------------------------------------- */
         const form = document.getElementById("messageForm");
         const input = document.getElementById("new_message");
@@ -1738,11 +2168,14 @@ docker network prune -f</div>
         const empty = document.getElementById("empty");
         const count = document.getElementById("count");
         const navMsgCount = document.getElementById("navMsgCount");
+        const kpiMsgCount = document.getElementById("kpiMsgCount");
         const button = form.querySelector("input[type='submit']");
         const charCount = document.getElementById("charCount");
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
         const sortBtn = document.getElementById("sortBtn");
+        const exportJsonBtn = document.getElementById("exportJsonBtn");
+        const clearLogsBtn = document.getElementById("clearLogsBtn");
         const latencyVal = document.getElementById("latencyVal");
         const uptimeVal = document.getElementById("uptimeVal");
         const terminalLog = document.getElementById("terminalLog");
@@ -1762,6 +2195,11 @@ docker network prune -f</div>
             terminalLog.appendChild(line);
             terminalLog.scrollTop = terminalLog.scrollHeight;
         }
+
+        clearLogsBtn.addEventListener("click", () => {
+            terminalLog.innerHTML = "";
+            addLog("[LOG]", "Terminal activity log cleared.");
+        });
 
         function triggerPipelineAnimation() {
             nodeBrowser.classList.add("active");
@@ -1787,6 +2225,7 @@ docker network prune -f</div>
             navigator.clipboard.writeText(text);
             const orig = btn.textContent;
             btn.textContent = "Copied!";
+            showToast("Message copied to clipboard");
             setTimeout(() => btn.textContent = orig, 1200);
         }
 
@@ -1795,6 +2234,7 @@ docker network prune -f</div>
             navigator.clipboard.writeText(code);
             const orig = btn.textContent;
             btn.textContent = "Copied!";
+            showToast("Command copied to clipboard");
             setTimeout(() => btn.textContent = orig, 1200);
         }
 
@@ -1816,6 +2256,24 @@ docker network prune -f</div>
             sortBtn.textContent = isNewestFirst ? "Sort: Newest First" : "Sort: Oldest First";
             const cards = Array.from(list.querySelectorAll(".msg-card"));
             cards.reverse().forEach(card => list.appendChild(card));
+            showToast(isNewestFirst ? "Sorted: Newest First" : "Sorted: Oldest First");
+        });
+
+        exportJsonBtn.addEventListener("click", () => {
+            const msgs = Array.from(list.querySelectorAll(".msg-text")).map((el, idx) => ({
+                id: idx + 1,
+                message: el.textContent,
+                source: "Flask + MySQL Two-Tier App",
+                author: "@arhamjat2"
+            }));
+            const blob = new Blob([JSON.stringify(msgs, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "arham-twotier-messages.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Exported messages as JSON");
         });
 
         let seconds = 0;
@@ -1831,7 +2289,7 @@ docker network prune -f</div>
             event.preventDefault();
             const message = input.value.trim();
             if (message === "") {
-                alert("Message cannot be empty!");
+                showToast("Message cannot be empty!");
                 return;
             }
 
@@ -1885,65 +2343,118 @@ docker network prune -f</div>
                     empty.hidden = true;
                     count.textContent = totalCards;
                     navMsgCount.textContent = totalCards;
+                    kpiMsgCount.textContent = totalCards;
                     input.value = "";
                     charCount.textContent = "0/250";
                     input.focus();
                     addLog("[OK]", `Stored in MySQL (${elapsed}ms).`);
+                    showToast(`Message stored in MySQL (${elapsed}ms)`);
                 } else {
                     addLog("[ERR]", "Unexpected response format from Flask.");
                 }
             } catch (err) {
                 console.error("Request failed:", err);
                 addLog("[ERR]", "Connection failed to Flask backend.");
+                showToast("Error communicating with Flask server");
             } finally {
                 button.disabled = false;
             }
         });
 
         /* ---------------------------------------------------------
-           4. ROADMAP CHECKLIST PROGRESS TRACKER
+           5. ROADMAP CHECKLIST (PERSISTENT IN LOCALSTORAGE)
            --------------------------------------------------------- */
         const roadCheckboxes = document.querySelectorAll(".road-chk");
         const roadmapPercent = document.getElementById("roadmapPercent");
         const roadmapProgressBar = document.getElementById("roadmapProgressBar");
+        const savedChecks = JSON.parse(localStorage.getItem("arham_roadmap_checks") || "[]");
+
+        roadCheckboxes.forEach((chk, idx) => {
+            if (savedChecks.includes(idx)) chk.checked = true;
+            chk.addEventListener("change", updateRoadmapProgress);
+        });
 
         function updateRoadmapProgress() {
             const total = roadCheckboxes.length;
             let checked = 0;
+            const activeIndices = [];
             roadCheckboxes.forEach((chk, idx) => {
                 if (chk.checked) {
                     checked++;
+                    activeIndices.push(idx);
                     chk.parentElement.classList.add("completed");
                 } else {
                     chk.parentElement.classList.remove("completed");
                 }
             });
+            localStorage.setItem("arham_roadmap_checks", JSON.stringify(activeIndices));
             const pct = Math.round((checked / total) * 100);
             roadmapPercent.textContent = `${pct}%`;
             roadmapProgressBar.style.width = `${pct}%`;
         }
+        updateRoadmapProgress();
 
-        roadCheckboxes.forEach(chk => {
-            chk.addEventListener("change", updateRoadmapProgress);
+        /* ---------------------------------------------------------
+           6. INTERACTIVE DOCKERFILE & COMPOSE GENERATOR
+           --------------------------------------------------------- */
+        document.getElementById("generateDockerBtn").addEventListener("click", () => {
+            const appName = document.getElementById("genAppName").value.trim() || "app-service";
+            const baseImg = document.getElementById("genBaseImage").value;
+            const port = document.getElementById("genPort").value || "5000";
+
+            const runCmd = baseImg.includes("python")
+                ? `COPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE ${port}\nCMD ["python", "app.py"]`
+                : baseImg.includes("node")
+                ? `COPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE ${port}\nCMD ["npm", "start"]`
+                : `COPY . /usr/share/nginx/html\nEXPOSE ${port}\nCMD ["nginx", "-g", "daemon off;"]`;
+
+            const output = `# --- Dockerfile for ${appName} ---
+FROM ${baseImg}
+WORKDIR /app
+${runCmd}
+
+# --- docker-compose.yml snippet ---
+services:
+  ${appName}:
+    build: .
+    ports:
+      - "${port}:${port}"
+    restart: unless-stopped`;
+
+            document.getElementById("generatedOutput").textContent = output;
+            showToast("Generated Dockerfile & Compose config");
         });
 
         /* ---------------------------------------------------------
-           5. DYNAMIC COURSE & VIDEO ADDER
+           7. COURSES FILTER & DYNAMIC COURSE ADDER
            --------------------------------------------------------- */
         const addCourseForm = document.getElementById("addCourseForm");
         const coursesGrid = document.getElementById("coursesGrid");
         const navCourseCount = document.getElementById("navCourseCount");
+        const filterButtons = document.querySelectorAll("#courseFilters button");
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("btn-primary"));
+                btn.classList.add("btn-primary");
+                const cat = btn.getAttribute("data-cat");
+                coursesGrid.querySelectorAll(".course-card").forEach(card => {
+                    const cardCat = card.getAttribute("data-category");
+                    card.style.display = (cat === "ALL" || cardCat === cat) ? "flex" : "none";
+                });
+            });
+        });
 
         addCourseForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const title = document.getElementById("courseTitle").value.trim();
             const cat = document.getElementById("courseCategory").value;
             const url = document.getElementById("courseUrl").value.trim();
-
             if (!title || !url) return;
 
             const card = document.createElement("div");
             card.className = "course-card";
+            card.setAttribute("data-category", cat);
             card.innerHTML = `
                 <div class="video-thumb">
                     <div class="play-circle">▶</div>
@@ -1955,27 +2466,41 @@ docker network prune -f</div>
                         <h3 class="course-title"></h3>
                         <p class="course-desc">Added to Arham Irfan's DevOps Academy Library.</p>
                     </div>
-                    <a href="${url}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; text-decoration: none;">Open Course Resource</a>
+                    <a href="${url}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">Open Course Resource</a>
                 </div>
             `;
             card.querySelector(".course-title").textContent = title;
             coursesGrid.prepend(card);
-
             navCourseCount.textContent = coursesGrid.children.length;
             addCourseForm.reset();
             addLog("[ACADEMY]", `Added new course: ${title}`);
+            showToast("Course added to library");
         });
 
         /* ---------------------------------------------------------
-           6. PICTURE & FILE UPLOAD GALLERY
+           8. PICTURE & FILE UPLOAD GALLERY + LIGHTBOX
            --------------------------------------------------------- */
         const mediaFileInput = document.getElementById("mediaFileInput");
         const mediaGallery = document.getElementById("mediaGallery");
         const navMediaCount = document.getElementById("navMediaCount");
+        const dropZone = document.getElementById("dropZone");
+        const lightboxModal = document.getElementById("lightboxModal");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxTitle = document.getElementById("lightboxTitle");
 
-        mediaFileInput.addEventListener("change", (e) => {
-            const files = Array.from(e.target.files);
-            files.forEach(file => {
+        function openLightbox(src, title) {
+            lightboxImg.src = src;
+            lightboxTitle.textContent = title;
+            lightboxModal.classList.add("open");
+        }
+
+        document.getElementById("closeLightbox").addEventListener("click", () => lightboxModal.classList.remove("open"));
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+        });
+
+        function handleUploadedFiles(files) {
+            Array.from(files).forEach(file => {
                 const sizeKB = (file.size / 1024).toFixed(1) + " KB";
                 const card = document.createElement("div");
                 card.className = "media-card";
@@ -1986,14 +2511,15 @@ docker network prune -f</div>
                         card.innerHTML = `
                             <img src="${ev.target.result}" alt="${file.name}" class="media-preview">
                             <div class="media-info">
-                                <div>
+                                <div style="min-width: 0;">
                                     <div class="media-name"></div>
-                                    <div class="media-size">${sizeKB} &bull; Uploaded Image</div>
+                                    <div class="media-size">${sizeKB} &bull; Click image to zoom</div>
                                 </div>
-                                <button type="button" class="btn" onclick="this.closest('.media-card').remove(); updateMediaCount();">Remove</button>
+                                <button type="button" class="btn btn-danger" onclick="this.closest('.media-card').remove(); updateMediaCount();">Delete</button>
                             </div>
                         `;
                         card.querySelector(".media-name").textContent = file.name;
+                        card.querySelector("img").onclick = () => openLightbox(ev.target.result, file.name);
                         mediaGallery.prepend(card);
                         updateMediaCount();
                     };
@@ -2001,15 +2527,15 @@ docker network prune -f</div>
                 } else {
                     card.innerHTML = `
                         <div class="media-preview" style="flex-direction: column; gap: 6px;">
-                            <strong>[DOCUMENT / CONFIG FILE]</strong>
-                            <span>${file.type || "Project File"}</span>
+                            <strong>[PROJECT / CONFIG FILE]</strong>
+                            <span>${file.type || "Document"}</span>
                         </div>
                         <div class="media-info">
-                            <div>
+                            <div style="min-width: 0;">
                                 <div class="media-name"></div>
                                 <div class="media-size">${sizeKB} &bull; Uploaded File</div>
                             </div>
-                            <button type="button" class="btn" onclick="this.closest('.media-card').remove(); updateMediaCount();">Remove</button>
+                            <button type="button" class="btn btn-danger" onclick="this.closest('.media-card').remove(); updateMediaCount();">Delete</button>
                         </div>
                     `;
                     card.querySelector(".media-name").textContent = file.name;
@@ -2017,13 +2543,76 @@ docker network prune -f</div>
                     updateMediaCount();
                 }
                 addLog("[MEDIA]", `Uploaded file: ${file.name} (${sizeKB})`);
+                showToast(`Uploaded ${file.name}`);
             });
+        }
+
+        mediaFileInput.addEventListener("change", (e) => {
+            handleUploadedFiles(e.target.files);
             mediaFileInput.value = "";
+        });
+
+        ["dragenter", "dragover"].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove("dragover");
+            });
+        });
+
+        dropZone.addEventListener("drop", (e) => {
+            if (e.dataTransfer.files.length) handleUploadedFiles(e.dataTransfer.files);
         });
 
         function updateMediaCount() {
             navMediaCount.textContent = mediaGallery.children.length;
         }
+
+        /* ---------------------------------------------------------
+           9. SCRATCHPAD NOTES, FAQ ACCORDION & CONTACT FORM
+           --------------------------------------------------------- */
+        const scratchpadArea = document.getElementById("scratchpadArea");
+        const noteStatus = document.getElementById("noteStatus");
+        scratchpadArea.value = localStorage.getItem("arham_devops_notes") || "# DevOps Quick Notes (@arhamjat2)\n- Two-tier network: twotier\n- Always ignore mysql_data/ in .dockerignore\n- Bind Flask app to 0.0.0.0";
+
+        document.getElementById("saveNoteBtn").addEventListener("click", () => {
+            localStorage.setItem("arham_devops_notes", scratchpadArea.value);
+            noteStatus.textContent = "Saved at " + new Date().toLocaleTimeString();
+            showToast("Scratchpad note saved");
+        });
+
+        document.getElementById("downloadNoteBtn").addEventListener("click", () => {
+            const blob = new Blob([scratchpadArea.value], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "arham-devops-notes.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Downloaded notes as .TXT");
+        });
+
+        document.querySelectorAll(".faq-q").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const item = btn.parentElement;
+                item.classList.toggle("open");
+                btn.lastElementChild.textContent = item.classList.contains("open") ? "−" : "+";
+            });
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const sender = document.getElementById("contactName").value.trim();
+            addLog("[FEEDBACK]", `Received note from ${sender}`);
+            showToast(`Thank you, ${sender}! Feedback logged.`);
+            e.target.reset();
+        });
     </script>
 </body>
 
